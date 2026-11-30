@@ -79,7 +79,7 @@ Spotwifi/
 
 #### Task 1.2: Module Import & Đọc Metadata MP3 (`TagLibService.cs`)
 - [ ] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
-- [ ] Viết hàm mở hộp thoại chọn thư mục nhạc MP3 (`OpenFolderDialog`).
+- [x] Viết hàm mở hộp thoại chọn thư mục nhạc MP3 (`OpenFolderDialog`).
 - [ ] Bóc tách thông tin bài hát bằng `TagLibSharp`: Tên bài, Nghệ sĩ, Album, Thời lượng.
 - [ ] Xử lý trích xuất ảnh bìa (`TagLib.IPicture`): chuyển đổi thành `BitmapImage` hoặc lưu cache ra thư mục máy.
 - [ ] Xử lý trường hợp ngoại lệ: File thiếu thông tin (gán tên file làm tiêu đề, nghệ sĩ "Unknown Artist", gán ảnh bìa đĩa than mặc định).
