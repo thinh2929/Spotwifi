@@ -122,10 +122,7 @@ namespace Spotwifi
         {
             var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
             int idx = targetList.IndexOf(song);
-            if (idx != -1)
-            {
-                LbQueue.ItemsSource = targetList.Skip(idx + 1).ToList();
-            }
+            bQueue.ItemsSource = idx >= 0 ? targetList.Skip(idx + 1).ToList() : new List<Song>();  L
         }
 
         #endregion
