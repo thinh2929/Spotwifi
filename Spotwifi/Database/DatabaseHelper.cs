@@ -2,18 +2,20 @@ using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using System.Configuration;
+using Microsoft.Extensions.Configuration;
+using System.CodeDom;
 
 namespace Spotwifi.Database
 {
     public static class DatabaseHelper
     {
-        // Chuỗi kết nối Windows Authentication (localhost)
-        // Chỉnh sửa tên server nếu máy bạn dùng instance riêng như .\SQLEXPRESS
-        private static readonly string ConnectionString =
-            ConfigurationManager.ConnectionStrings["SpotwifiDB"]?.ConnectionString
-            ?? throw new InvalidOperationException(
-                "Chua cau hinh ConnectionString SpotwifiDB trong App.config!"
-            );
+        private static readonly IConfiguration config = new ConfigurationBuilder()
+        .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+        .AddJsonFile("appsettings.json")
+        .Build();
+
+        private static readonly string ConnectionString = config.GetConnectionString("SpotwifiDB")??
+                                                            throw new InvalidOperationException("Connection string not found !");
 
         public static SqlConnection GetConnection()
         {
