@@ -50,3 +50,40 @@ BEGIN
     );
 END
 GO
+
+CREATE OR ALTER PROCEDURE sp_GetAllSongs
+AS
+BEGIN 
+    SELECT * 
+    FROM Songs;
+END
+GO
+
+CREATE OR ALTER PROCEDURE sp_InsertSong 
+                    @Id NVARCHAR(10), 
+                    @Title NVARCHAR(100), 
+                    @Artist NVARCHAR(100), 
+                    @Album NVARCHAR(150), 
+                    @DurationSeconds INT, 
+                    @FilePath NVARCHAR(500), 
+                    @CoverImagePath NVARCHAR(500)
+AS
+BEGIN
+    INSERT INTO Songs (
+        Id,
+        Title,
+        Artist,
+        Album,
+        DurationSeconds,
+        FilePath,
+        CoverImagePath)
+    VALUES (
+        @Id,
+        @Title,
+        @Artist,
+        @Album,
+        @DurationSeconds,
+        @FilePath,
+        @CoverImagePath);
+END
+GO
