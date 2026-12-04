@@ -14,9 +14,6 @@ using Spotwifi.Models;
 
 namespace Spotwifi
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private ObservableCollection<Song> songsList = new ObservableCollection<Song>();
@@ -28,14 +25,17 @@ namespace Spotwifi
         private Song? currentSong = null;
         private bool isPlaying = false;
         private bool isUserDraggingSlider = false;
+        private bool isSidebarOpen = true;
 
+        private bool isShuffle = false;
+        private List<Song> shuffledSongs = new List<Song>();
+        private Random rng = new Random();
         public MainWindow()
         {
             InitializeComponent();
 
             DgSongs.ItemsSource = songsList;
 
-            // Cấu hình timer cập nhật tiến trình bài hát
             progressTimer.Interval = TimeSpan.FromMilliseconds(500);
             progressTimer.Tick += ProgressTimer_Tick;
 
@@ -55,6 +55,81 @@ namespace Spotwifi
             return (maxNumber + 1).ToString("D4");
         }
 
+        #region Sidebar
+
+        private void BtnToggleSidebar_Click(object sender, RoutedEventArgs e)
+        {
+            isSidebarOpen = !isSidebarOpen;
+            SidebarColumn.Width = isSidebarOpen
+                ? new GridLength(280)
+                : new GridLength(0);
+            BtnToggleSidebar.Content = isSidebarOpen ? "◀" : "▶";
+        }
+
+        private void BtnTabInfo_Click(object sender, RoutedEventArgs e)
+        {
+            PanelSongInfo.Visibility = Visibility.Visible;
+            PanelQueue.Visibility = Visibility.Collapsed;
+
+            BtnTabInfo.Foreground = Brushes.Black;
+            BtnTabInfo.BorderThickness = new Thickness(0, 0, 0, 2);
+            BtnTabInfo.BorderBrush = Brushes.Black;
+
+            BtnTabQueue.Foreground = new SolidColorBrush(Color.FromRgb(0x6C, 0x75, 0x7D));
+            BtnTabQueue.BorderThickness = new Thickness(0);
+        }
+
+        private void BtnTabQueue_Click(object sender, RoutedEventArgs e)
+        {
+            PanelSongInfo.Visibility = Visibility.Collapsed;
+            PanelQueue.Visibility = Visibility.Visible;
+
+            BtnTabQueue.Foreground = Brushes.Black;
+            BtnTabQueue.BorderThickness = new Thickness(0, 0, 0, 2);
+            BtnTabQueue.BorderBrush = Brushes.Black;
+
+            BtnTabInfo.Foreground = new SolidColorBrush(Color.FromRgb(0x6C, 0x75, 0x7D));
+            BtnTabInfo.BorderThickness = new Thickness(0);
+        }
+
+        private void LbQueue_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (LbQueue.SelectedItem is Song song)
+                PlaySong(song);
+        }
+
+        private void UpdateSidebar(Song song)
+        {
+            // Cập nhật tab "Đang phát"
+            TxtSidebarTitle.Text = song.Title;
+            TxtSidebarArtist.Text = song.Artist;
+            TxtSidebarAlbum.Text = song.Album;
+            TxtSidebarDuration.Text = song.DurationDisplay;
+            TxtSidebarDateAdded.Text = song.DateAdded.ToString("dd/MM/yyyy");
+            ImgSidebarCover.Source = song.CoverImage;
+
+            // --- THÊM 3 DÒNG NÀY: Cập nhật khối bài đang phát trên đầu của tab Queue ---
+            TxtQueueCurrentTitle.Text = song.Title;
+            TxtQueueCurrentArtist.Text = song.Artist;
+            ImgQueueCurrentCover.Source = song.CoverImage;
+
+            // Cập nhật các bài tiếp theo trong hàng đợi
+            int idx = allSongMaster.IndexOf(song);
+            LbQueue.ItemsSource = allSongMaster.Skip(idx + 1).ToList();
+        }
+
+        private void CapNhatQueueSidebar(Song song)
+        {
+            var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
+            int idx = targetList.IndexOf(song);
+            if (idx != -1)
+            {
+                LbQueue.ItemsSource = targetList.Skip(idx + 1).ToList();
+            }
+        }
+
+        #endregion
+
         #region Event Handlers - Toolbar & Search
 
         private void BtnOpenFolder_Click(object sender, RoutedEventArgs e)
@@ -72,7 +147,6 @@ namespace Spotwifi
                 int countAdded = 0;
                 foreach (string file in files)
                 {
-                    // Tránh thêm bài hát trùng đường dẫn
                     if (allSongMaster.Any(s => s.FilePath.Equals(file, StringComparison.OrdinalIgnoreCase)))
                         continue;
 
@@ -89,7 +163,6 @@ namespace Spotwifi
                             FilePath = file
                         };
 
-                        // Đọc ảnh bìa nếu có
                         if (tagFile.Tag.Pictures.Length > 0)
                         {
                             byte[] bin = tagFile.Tag.Pictures[0].Data.Data;
@@ -118,9 +191,7 @@ namespace Spotwifi
                 }
 
                 if (countAdded > 0)
-                {
-                    MessageBox.Show($"Đã nhập thành công {countAdded} bài hát vào danh sách!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
+                    MessageBox.Show($"Đã nhập thành công {countAdded} bài hát!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -137,9 +208,7 @@ namespace Spotwifi
                     (s.Album != null && s.Album.ToLower().Contains(keyword)));
 
             foreach (var song in filtered)
-            {
                 songsList.Add(song);
-            }
         }
 
         #endregion
@@ -149,9 +218,7 @@ namespace Spotwifi
         private void DgSongs_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (DgSongs.SelectedItem is Song selectedSong)
-            {
                 PlaySong(selectedSong);
-            }
         }
 
         #endregion
@@ -169,6 +236,7 @@ namespace Spotwifi
                 isPlaying = true;
                 BtnPlayPause.Content = "⏸";
 
+                // Cập nhật Player bar
                 TxtCurrentTitle.Text = song.Title;
                 TxtCurrentArtist.Text = song.Artist;
                 TxtTotalTime.Text = song.DurationDisplay;
@@ -178,6 +246,9 @@ namespace Spotwifi
                 SliderProgress.Value = 0;
 
                 progressTimer.Start();
+
+                // Cập nhật Sidebar
+                UpdateSidebar(song);
             }
             else
             {
@@ -190,9 +261,7 @@ namespace Spotwifi
             if (currentSong == null)
             {
                 if (songsList.Count > 0)
-                {
                     PlaySong(songsList[0]);
-                }
                 return;
             }
 
@@ -214,25 +283,37 @@ namespace Spotwifi
 
         private void BtnNext_Click(object sender, RoutedEventArgs e)
         {
-            if (songsList.Count == 0 || currentSong == null) return;
+            if (allSongMaster.Count == 0 || currentSong == null) return;
 
-            int currentIndex = songsList.IndexOf(currentSong);
-            int nextIndex = (currentIndex + 1) % songsList.Count;
-            PlaySong(songsList[nextIndex]);
+            // Chọn danh sách đang áp dụng: ngẫu nhiên hay danh sách gốc
+            var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
+
+            int currentIndex = targetList.IndexOf(currentSong);
+            if (currentIndex == -1) currentIndex = 0;
+
+            int nextIndex = (currentIndex + 1) % targetList.Count;
+            PlaySong(targetList[nextIndex]);
         }
 
         private void BtnPrev_Click(object sender, RoutedEventArgs e)
         {
-            if (songsList.Count == 0 || currentSong == null) return;
+            if (allSongMaster.Count == 0 || currentSong == null) return;
 
-            int currentIndex = songsList.IndexOf(currentSong);
-            int prevIndex = (currentIndex - 1 + songsList.Count) % songsList.Count;
-            PlaySong(songsList[prevIndex]);
+            var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
+
+            int currentIndex = targetList.IndexOf(currentSong);
+            if (currentIndex == -1) currentIndex = 0;
+
+            int prevIndex = (currentIndex - 1 + targetList.Count) % targetList.Count;
+            PlaySong(targetList[prevIndex]);
         }
 
         private void MediaPlayer_MediaEnded(object? sender, EventArgs e)
         {
-            BtnNext_Click(this, new RoutedEventArgs());
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                BtnNext_Click(this, new RoutedEventArgs());
+            });
         }
 
         private void ProgressTimer_Tick(object? sender, EventArgs e)
@@ -262,8 +343,70 @@ namespace Spotwifi
         private void SliderVolume_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (mediaPlayer != null)
-            {
                 mediaPlayer.Volume = SliderVolume.Value;
+        }
+
+        #endregion
+
+        #region Shuffle Logic
+
+        /// <summary>
+        /// Trộn danh sách bài hát theo thuật toán Fisher-Yates (không trùng lặp)
+        /// </summary>
+        private void TaoDanhSachShuffle()
+        {
+            if (allSongMaster.Count == 0) return;
+
+            shuffledSongs = new List<Song>(allSongMaster);
+
+            // Nếu đang có bài hát phát, tách riêng bài đó ra đưa lên đầu danh sách
+            if (currentSong != null)
+            {
+                shuffledSongs.Remove(currentSong);
+            }
+
+            // Thuật toán Fisher-Yates trộn từ cuối lên đầu
+            int n = shuffledSongs.Count;
+            while (n > 1)
+            {
+                n--;
+                int k = rng.Next(n + 1);
+                // Hoán vị 2 phần tử
+                Song temp = shuffledSongs[k];
+                shuffledSongs[k] = shuffledSongs[n];
+                shuffledSongs[n] = temp;
+            }
+
+            // Đưa bài đang phát vào lại vị trí đầu tiên
+            if (currentSong != null)
+            {
+                shuffledSongs.Insert(0, currentSong);
+            }
+        }
+
+        private void BtnShuffle_Click(object sender, RoutedEventArgs e)
+        {
+            isShuffle = !isShuffle;
+
+            if (isShuffle)
+            {
+                TaoDanhSachShuffle();
+                // Đổi màu nút để báo hiệu đang BẬT (màu đen hoặc xanh)
+                BtnShuffle.Foreground = Brushes.Black;
+                BtnShuffle.FontWeight = FontWeights.Bold;
+            }
+            else
+            {
+                shuffledSongs.Clear();
+                // Trả màu nút về mặc định (xám)
+                BtnShuffle.Foreground = new SolidColorBrush(Color.FromRgb(0x6C, 0x75, 0x7D));
+                BtnShuffle.FontWeight = FontWeights.Normal;
+            }
+
+            // Cập nhật lại tab Danh sách chờ (Queue) ở Sidebar phải
+            if (currentSong != null)
+            {
+                CapNhatQueueSidebar(currentSong);
             }
         }
 
