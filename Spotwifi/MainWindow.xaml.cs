@@ -108,12 +108,18 @@ namespace Spotwifi
             TxtSidebarAlbum.Text = song.Album;
             TxtSidebarDuration.Text = song.DurationDisplay;
             TxtSidebarDateAdded.Text = song.DateAdded.ToString("dd/MM/yyyy");
-            ImgSidebarCover.Source = song.CoverImage;
+
+            //Thiện sửa để hiển thị ảnh bìa đĩa than mặc định
+            // Lấy ảnh bìa, nếu không có thì dùng ảnh đĩa than mặc định
+            BitmapImage coverSource = song.CoverImage
+                ?? (BitmapImage)FindResource("DefaultVinylCover");
+
+            ImgSidebarCover.Source = coverSource;
 
             // --- THÊM 3 DÒNG NÀY: Cập nhật khối bài đang phát trên đầu của tab Queue ---
             TxtQueueCurrentTitle.Text = song.Title;
             TxtQueueCurrentArtist.Text = song.Artist;
-            ImgQueueCurrentCover.Source = song.CoverImage;
+            ImgQueueCurrentCover.Source = coverSource; //Thiện sửa
 
             // Cập nhật các bài tiếp theo trong hàng đợi
             int idx = allSongMaster.IndexOf(song);
