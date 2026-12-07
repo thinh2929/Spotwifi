@@ -11,6 +11,8 @@ namespace Spotwifi.Models
         public string Album { get; set; } = "Unknown Album";
         public TimeSpan Duration { get; set; }
         public string FilePath { get; set; } = string.Empty;
+
+        public string? CoverImagePath { get; set; }
         public BitmapImage? CoverImage { get; set; }
         public DateTime DateAdded { get; set; } = DateTime.Now;
 
