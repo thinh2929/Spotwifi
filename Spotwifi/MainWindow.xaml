@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="Spotwifi" Height="650" Width="1100" MinWidth="800" MinHeight="500">
 
+    <!-- Thiện thêm ảnh mặc định đĩa than cho bài hát -->
+    <Window.Resources>
+        <BitmapImage x:Key="DefaultVinylCover"
+                 UriSource="pack://application:,,,/Resources/Images/vinyl-default.png"/>
+    </Window.Resources>
+
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <!-- 0: Thanh công cụ -->
@@ -72,7 +78,12 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Border CornerRadius="4" ClipToBounds="True" Width="36" Height="36" Background="#E9ECEF">
-                                    <Image Source="{Binding CoverImage}" Stretch="UniformToFill"/>
+                                    <!-- Thiện sửa thêm Source ở chỗ Binding để mặc định gán 
+                                    ảnh đĩa than cho bái hát thiếu thông tin-->
+                                    <Image Source="{Binding CoverImage,
+                                                    TargetNullValue={StaticResource DefaultVinylCover},
+                                                    FallbackValue={StaticResource DefaultVinylCover}}"
+                                           Stretch="UniformToFill"/>
                                 </Border>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
@@ -119,7 +130,10 @@
                             <Border CornerRadius="6" ClipToBounds="True"
                                     Width="230" Height="230"
                                     Background="#E9ECEF" HorizontalAlignment="Center">
-                                <Image x:Name="ImgSidebarCover" Stretch="UniformToFill"/>
+                                <!-- Thiện sửa thêm để gán ảnh đĩa than mặc định ở chỗ Source -->
+                                <Image x:Name="ImgSidebarCover" 
+                                       Source="{StaticResource DefaultVinylCover}"
+                                       Stretch="UniformToFill"/>
                             </Border>
 
                             <!-- Tên bài hát -->
@@ -181,8 +195,11 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Ảnh bìa bài đang phát -->
+                                    <!-- Thiện sửa thêm để gắn ảnh đĩa than mặc định -->
                                     <Border CornerRadius="4" ClipToBounds="True" Width="36" Height="36" Background="#E9ECEF">
-                                        <Image x:Name="ImgQueueCurrentCover" Stretch="UniformToFill"/>
+                                        <Image x:Name="ImgQueueCurrentCover"
+                                               Source="{StaticResource DefaultVinylCover}"
+                                               Stretch="UniformToFill"/>
                                     </Border>
 
                                     <!-- Thông tin bài hát -->
@@ -229,9 +246,13 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
 
+                                        <!-- Thiện sửa thêm để gắn ảnh đĩa than mặc định -->
                                         <Border CornerRadius="4" ClipToBounds="True"
                                                 Width="36" Height="36" Background="#E9ECEF">
-                                            <Image Source="{Binding CoverImage}" Stretch="UniformToFill"/>
+                                            <Image Source="{Binding CoverImage,
+                                                        TargetNullValue={StaticResource DefaultVinylCover},
+                                                        FallbackValue={StaticResource DefaultVinylCover}}" 
+                                                   Stretch="UniformToFill"/>
                                         </Border>
 
                                         <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">

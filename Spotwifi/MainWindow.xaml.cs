@@ -11,6 +11,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using Spotwifi.Models;
+using Spotwifi.Database;
+using System.Collections.Generic;
 
 namespace Spotwifi
 {
@@ -106,12 +108,18 @@ namespace Spotwifi
             TxtSidebarAlbum.Text = song.Album;
             TxtSidebarDuration.Text = song.DurationDisplay;
             TxtSidebarDateAdded.Text = song.DateAdded.ToString("dd/MM/yyyy");
-            ImgSidebarCover.Source = song.CoverImage;
+
+            //Thiện sửa để hiển thị ảnh bìa đĩa than mặc định
+            // Lấy ảnh bìa, nếu không có thì dùng ảnh đĩa than mặc định
+            BitmapImage coverSource = song.CoverImage
+                ?? (BitmapImage)FindResource("DefaultVinylCover");
+
+            ImgSidebarCover.Source = coverSource;
 
             // --- THÊM 3 DÒNG NÀY: Cập nhật khối bài đang phát trên đầu của tab Queue ---
             TxtQueueCurrentTitle.Text = song.Title;
             TxtQueueCurrentArtist.Text = song.Artist;
-            ImgQueueCurrentCover.Source = song.CoverImage;
+            ImgQueueCurrentCover.Source = coverSource; //Thiện sửa
 
             // Cập nhật các bài tiếp theo trong hàng đợi
             int idx = allSongMaster.IndexOf(song);
@@ -145,48 +153,52 @@ namespace Spotwifi
                 string[] files = Directory.GetFiles(folderPath, "*.mp3", SearchOption.AllDirectories);
 
                 int countAdded = 0;
+
+                TagLibService tagLibService = new TagLibService(); // Thiện thêm
+
                 foreach (string file in files)
                 {
                     if (allSongMaster.Any(s => s.FilePath.Equals(file, StringComparison.OrdinalIgnoreCase)))
                         continue;
 
-                    try
+                    try //Thiện sửa phần try & catch
                     {
-                        var tagFile = TagLib.File.Create(file);
+                        // Đọc metadata từ file MP3
+                        var metadata = tagLibService.ReadMetaData(file);
+
+                        // Chuyển dữ liệu SongMetadata thành Song
                         var song = new Song
                         {
                             Id = TaoMaBaiHatMoi(),
-                            Title = !string.IsNullOrWhiteSpace(tagFile.Tag.Title) ? tagFile.Tag.Title : Path.GetFileNameWithoutExtension(file),
-                            Artist = !string.IsNullOrWhiteSpace(tagFile.Tag.FirstPerformer) ? tagFile.Tag.FirstPerformer : "Unknown Artist",
-                            Album = !string.IsNullOrWhiteSpace(tagFile.Tag.Album) ? tagFile.Tag.Album : "Unknown Album",
-                            Duration = tagFile.Properties.Duration,
-                            FilePath = file
-                        };
 
-                        if (tagFile.Tag.Pictures.Length > 0)
-                        {
-                            byte[] bin = tagFile.Tag.Pictures[0].Data.Data;
-                            var bitmap = new BitmapImage();
-                            using (var mem = new MemoryStream(bin))
-                            {
-                                mem.Position = 0;
-                                bitmap.BeginInit();
-                                bitmap.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
-                                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                                bitmap.StreamSource = mem;
-                                bitmap.EndInit();
-                            }
-                            bitmap.Freeze();
-                            song.CoverImage = bitmap;
-                        }
+                            Title = !string.IsNullOrWhiteSpace(metadata.Title)
+                                ? metadata.Title
+                                : Path.GetFileNameWithoutExtension(file),
+
+                            Artist = !string.IsNullOrWhiteSpace(metadata.Artist)
+                                ? metadata.Artist
+                                : "Unknown Artist",
+
+                            Album = !string.IsNullOrWhiteSpace(metadata.Album)
+                                ? metadata.Album
+                                : "Unknown Album",
+
+                            Duration = TimeSpan.FromSeconds(metadata.DurationSeconds),
+
+                            FilePath = metadata.FilePath,
+
+                            CoverImagePath = metadata.CoverImagePath,
+
+                            CoverImage = LoadCoverImage(metadata.CoverImagePath)
+                        };
 
                         allSongMaster.Add(song);
                         songsList.Add(song);
                         countAdded++;
                     }
-                    catch
+                    catch (Exception ex)
                     {
-                        // Bỏ qua file lỗi/không đọc được
+                        MessageBox.Show($"Không thể đọc file:\n{file}\n\nLỗi: {ex.Message}");
                     }
                 }
 
@@ -411,5 +423,36 @@ namespace Spotwifi
         }
 
         #endregion
+
+        //Thiện thêm phương thức chuyển đổi string sang BitmapImage
+        private BitmapImage? LoadCoverImage(string? imagePath)
+        {
+            if (string.IsNullOrWhiteSpace(imagePath) ||
+                !File.Exists(imagePath))
+            {
+                return null;
+            }
+
+            try
+            {
+                BitmapImage bitmap = new BitmapImage();
+
+                bitmap.BeginInit();
+
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+
+                bitmap.UriSource = new Uri(imagePath, UriKind.Absolute);
+
+                bitmap.EndInit();
+
+                bitmap.Freeze();
+
+                return bitmap;
+            }
+            catch
+            {
+                return null;
+            }
+        }
     }
 }
