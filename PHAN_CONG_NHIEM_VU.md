@@ -78,11 +78,7 @@ Spotwifi/
 - [x] Thêm chuỗi kết nối `ConnectionString` vào cấu hình ứng dụng (`App.config` hoặc cấu hình tập trung).
 
 #### Task 1.2: Module Import & Đọc Metadata MP3 (`TagLibService.cs`)
-<<<<<<< HEAD
-- [ ] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
-=======
 - [x] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
->>>>>>> 22027297629ac8d89cf041f3b397c00357bb6515
 - [x] Viết hàm mở hộp thoại chọn thư mục nhạc MP3 (`OpenFolderDialog`).
 - [ ] Bóc tách thông tin bài hát bằng `TagLibSharp`: Tên bài, Nghệ sĩ, Album, Thời lượng.
 - [ ] Xử lý trích xuất ảnh bìa (`TagLib.IPicture`): chuyển đổi thành `BitmapImage` hoặc lưu cache ra thư mục máy.
@@ -248,9 +244,9 @@ public class Song
 ### Tuần 1: Setup dự án, Sửa lỗi build & Khởi tạo CSDL
 - [x] Sửa triệt để 9 lỗi biên dịch ban đầu trong `MainWindow.xaml.cs`.
 - [x] Tạo file `.gitignore` và thiết lập kho Git / GitHub.
-- [ ] Thành viên 1: Cài `Microsoft.Data.SqlClient`, tạo CSDL `SpotwifiDB` và `DatabaseHelper.cs`.
-- [ ] Thành viên 2: Tạo `Colors.xaml`, `Styles.xaml` phong cách Spotify Dark Theme.
-- [ ] Thành viên 3: Khởi tạo khung `AudioPlayerService.cs`, thử nghiệm phát nhạc MP3 cơ bản.
+- [x] Thành viên 1: Cài `Microsoft.Data.SqlClient`, tạo CSDL `SpotwifiDB` và `DatabaseHelper.cs`.
+- [x] Thành viên 2: Tạo `Colors.xaml`, `Styles.xaml` phong cách Spotify Dark Theme.
+- [x] Thành viên 3: Khởi tạo khung `AudioPlayerService.cs`, thử nghiệm phát nhạc MP3 cơ bản.
 
 ### Tuần 2: Xử lý MP3, Lưu trữ CSDL & Dựng giao diện chính
 - [ ] Thành viên 1: Hoàn thiện `TagLibService.cs` bóc tách tag MP3 & hàm lưu bài hát vào CSDL.
