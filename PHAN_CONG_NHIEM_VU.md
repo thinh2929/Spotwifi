@@ -78,7 +78,11 @@ Spotwifi/
 - [x] Thêm chuỗi kết nối `ConnectionString` vào cấu hình ứng dụng (`App.config` hoặc cấu hình tập trung).
 
 #### Task 1.2: Module Import & Đọc Metadata MP3 (`TagLibService.cs`)
+<<<<<<< HEAD
 - [ ] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
+=======
+- [x] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
+>>>>>>> 22027297629ac8d89cf041f3b397c00357bb6515
 - [x] Viết hàm mở hộp thoại chọn thư mục nhạc MP3 (`OpenFolderDialog`).
 - [ ] Bóc tách thông tin bài hát bằng `TagLibSharp`: Tên bài, Nghệ sĩ, Album, Thời lượng.
 - [ ] Xử lý trích xuất ảnh bìa (`TagLib.IPicture`): chuyển đổi thành `BitmapImage` hoặc lưu cache ra thư mục máy.
