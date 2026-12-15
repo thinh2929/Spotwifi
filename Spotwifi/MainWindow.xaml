@@ -342,7 +342,6 @@
                     </StackPanel>
 
                     <!-- Âm lượng -->
-                    <!-- Âm lượng -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal"
                                 HorizontalAlignment="Right" VerticalAlignment="Center">
                         <Button x:Name="BtnMute" Content="🔊"
@@ -352,6 +351,8 @@
                                 ToolTip="Tắt tiếng"
                                 Click="BtnMute_Click"/>
                         <Slider x:Name="SliderVolume" Width="100" Minimum="0" Maximum="1" Value="0.7"
+                                SmallChange="0.05" LargeChange="0.1"
+                                IsMoveToPointEnabled="True"
                                 VerticalAlignment="Center" Cursor="Hand"
                                 ValueChanged="SliderVolume_ValueChanged"/>
                     </StackPanel>
