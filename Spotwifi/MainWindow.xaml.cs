@@ -413,7 +413,17 @@ namespace Spotwifi
         {
             if (!isUserDraggingSlider) return;
 
-            TimeSpan targetPos = TimeSpan.FromSeconds(SliderProgress.Value);
+            isUserDraggingSlider = false;
+            SeekToSeconds(SliderProgress.Value);
+
+            if (isPlaying)
+                progressTimer.Start();
+        }
+
+        private void SeekToSeconds(double seconds)
+        {
+            double clamped = Math.Clamp(seconds, 0, SliderProgress.Maximum);
+            TimeSpan targetPos = TimeSpan.FromSeconds(clamped);
 
             if (isPlaying)
             {
@@ -426,14 +436,11 @@ namespace Spotwifi
                 mediaPlayer.Position = targetPos;
             }
 
+            SliderProgress.Value = clamped;
             TxtCurrentTime.Text = targetPos.ToString(@"mm\:ss");
-            isUserDraggingSlider = false;
 
-            // Chờ ~800ms cho MediaPlayer nhảy xong rồi mới cho timer đọc lại Position
+            // Chờ ~800ms cho MediaPlayer seek xong
             ignoreTimerUntil = DateTime.UtcNow.AddMilliseconds(800);
-
-            if (isPlaying)
-                progressTimer.Start();
         }
 
         private void BtnMute_Click(object sender, RoutedEventArgs e)
@@ -570,6 +577,42 @@ namespace Spotwifi
         }
 
         #endregion
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // Không chặn phím khi người dùng đang nhập trong ô tìm kiếm
+            if (TxtSearch.IsKeyboardFocusWithin || Keyboard.FocusedElement is TextBox)
+                return;
+
+            switch (e.Key)
+            {
+                case Key.Space:
+                    BtnPlayPause_Click(this, new RoutedEventArgs());
+                    e.Handled = true; // Tránh kích hoạt lại nút đang giữ focus (VD: BtnPlayPause)
+                    break;
+
+                case Key.Left:
+                case Key.Right:
+                    if (currentSong == null) return;
+
+                    double delta = (e.Key == Key.Right) ? 5.0 : -5.0;
+                    // Nếu bấm liên tiếp trong lúc cooldown, lấy vị trí từ SliderProgress.Value để cộng dồn mượt
+                    double currentSec = DateTime.UtcNow < ignoreTimerUntil
+                        ? SliderProgress.Value
+                        : mediaPlayer.Position.TotalSeconds;
+
+                    SeekToSeconds(currentSec + delta);
+                    e.Handled = true;
+                    break;
+
+                case Key.Up:
+                case Key.Down:
+                    double volStep = (e.Key == Key.Up) ? 0.05 : -0.05;
+                    SliderVolume.Value = Math.Clamp(SliderVolume.Value + volStep, 0.0, 1.0);
+                    e.Handled = true;
+                    break;
+            }
+        }
 
         //Thiện thêm phương thức chuyển đổi string sang BitmapImage
         private BitmapImage? LoadCoverImage(string? imagePath)

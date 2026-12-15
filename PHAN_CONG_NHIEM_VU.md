@@ -178,14 +178,14 @@ Spotwifi/
   - Tạm dừng timer khi người dùng đang giữ chuột kéo thanh tua.
   - Áp dụng thời gian tua mới vào `mediaPlayer.Position` khi nhả chuột.
 - [x] Bắt sự kiện thanh âm lượng (`SliderVolume_ValueChanged`): Thay đổi `mediaPlayer.Volume` (từ 0.0 đến 1.0).
-- [ ] Viết tính năng Bật/Tắt tiếng (Mute/Unmute): Lưu lại mức âm lượng trước khi bấm mute để phục hồi khi unmute.
+- [x] Viết tính năng Bật/Tắt tiếng (Mute/Unmute): Lưu lại mức âm lượng trước khi bấm mute để phục hồi khi unmute.
 
 #### Task 3.3: Tính năng tương tác & Tìm kiếm thời gian thực
 - [x] Xử lý sự kiện Double-click vào dòng bài hát trên bảng (`DgSongs_MouseDoubleClick`) để phát bài ngay lập tức.
 - [x] Lập trình Live Search (`TxtSearch_TextChanged`):
   - Lọc danh sách bài hát theo Tên bài hát, Nghệ sĩ hoặc Album ngay khi người dùng gõ ký tự.
   - Cập nhật lại `ObservableCollection<Song>` hiển thị mà không gây giật lag.
-- [ ] Xử lý phím tắt cơ bản (Space: Play/Pause, Mũi tên trái/phải: Tua 5s, Mũi tên lên/xuống: Âm lượng).
+- [x] Xử lý phím tắt cơ bản (Space: Play/Pause, Mũi tên trái/phải: Tua 5s, Mũi tên lên/xuống: Âm lượng).
 
 #### Task 3.4: Kiểm thử ứng dụng, Viết Báo cáo & Slide thuyết trình
 - [ ] **Kiểm thử hệ thống (Testing):**
