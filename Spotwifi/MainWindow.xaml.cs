@@ -23,6 +23,7 @@ namespace Spotwifi
 
         private MediaPlayer mediaPlayer = new MediaPlayer();
         private DispatcherTimer progressTimer = new DispatcherTimer();
+        private DateTime ignoreTimerUntil = DateTime.MinValue;
 
         private Song? currentSong = null;
         private bool isPlaying = false;
@@ -49,6 +50,15 @@ namespace Spotwifi
 
             progressTimer.Interval = TimeSpan.FromMilliseconds(500);
             progressTimer.Tick += ProgressTimer_Tick;
+
+            mediaPlayer.MediaOpened += (s, e) =>
+                {
+                    if (mediaPlayer.NaturalDuration.HasTimeSpan)
+                    {
+                        SliderProgress.Maximum = mediaPlayer.NaturalDuration.TimeSpan.TotalSeconds;
+                        TxtTotalTime.Text = mediaPlayer.NaturalDuration.TimeSpan.ToString(@"mm\:ss");
+                    }
+                };
 
             mediaPlayer.MediaEnded += MediaPlayer_MediaEnded;
         }
@@ -365,7 +375,7 @@ namespace Spotwifi
 
         private void ProgressTimer_Tick(object? sender, EventArgs e)
         {
-            if (!isUserDraggingSlider && mediaPlayer.NaturalDuration.HasTimeSpan)
+            if (!isUserDraggingSlider && DateTime.UtcNow >= ignoreTimerUntil && mediaPlayer.NaturalDuration.HasTimeSpan)
             {
                 SliderProgress.Value = mediaPlayer.Position.TotalSeconds;
                 TxtCurrentTime.Text = mediaPlayer.Position.ToString(@"mm\:ss");
@@ -380,15 +390,12 @@ namespace Spotwifi
 
         private void Slider_PreviewMouseUp(object sender, MouseButtonEventArgs e)
         {
-            if (isUserDraggingSlider)
-            {
-                mediaPlayer.Position = TimeSpan.FromSeconds(SliderProgress.Value);
-                TxtCurrentTime.Text = TimeSpan.FromSeconds(SliderProgress.Value).ToString(@"mm\:ss");
-                isUserDraggingSlider = false;
+            SeekToCurrentSlider();
+        }
 
-                if (isPlaying)
-                    progressTimer.Start(); // Bật lại timer sau khi nhả chuột
-            }
+        private void Slider_LostMouseCapture(object sender, MouseEventArgs e)
+        {
+            SeekToCurrentSlider();
         }
 
         private void SliderProgress_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -399,6 +406,33 @@ namespace Spotwifi
             }
         }
 
+        private void SeekToCurrentSlider()
+        {
+            if (!isUserDraggingSlider) return;
+
+            TimeSpan targetPos = TimeSpan.FromSeconds(SliderProgress.Value);
+
+            if (isPlaying)
+            {
+                mediaPlayer.Pause();
+                mediaPlayer.Position = targetPos;
+                mediaPlayer.Play();
+            }
+            else
+            {
+                mediaPlayer.Position = targetPos;
+            }
+
+            TxtCurrentTime.Text = targetPos.ToString(@"mm\:ss");
+            isUserDraggingSlider = false;
+
+            // Chờ ~800ms cho MediaPlayer nhảy xong rồi mới cho timer đọc lại Position
+            ignoreTimerUntil = DateTime.UtcNow.AddMilliseconds(800);
+
+            if (isPlaying)
+                progressTimer.Start();
+        }
+        
         private void SliderVolume_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (mediaPlayer != null)
