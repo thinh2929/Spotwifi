@@ -42,6 +42,9 @@ namespace Spotwifi
                 One   // Lặp lại 1 bài duy nhất (Repeat One)
             }
 
+        private bool isMuted = false;
+        private double previousVolume = 0.7;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -432,11 +435,43 @@ namespace Spotwifi
             if (isPlaying)
                 progressTimer.Start();
         }
-        
+
+        private void BtnMute_Click(object sender, RoutedEventArgs e)
+        {
+            if (!isMuted)
+            {
+                // Lưu mức âm lượng hiện tại trước khi tắt tiếng
+                if (SliderVolume.Value > 0)
+                    previousVolume = SliderVolume.Value;
+
+                SliderVolume.Value = 0;
+            }
+            else
+            {
+                // Phục hồi mức âm lượng trước khi mute (fallback 0.7 nếu trước đó là 0)
+                SliderVolume.Value = previousVolume > 0 ? previousVolume : 0.7;
+            }
+        }
+
         private void SliderVolume_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            if (mediaPlayer != null)
-                mediaPlayer.Volume = SliderVolume.Value;
+            if (mediaPlayer == null) return;
+            mediaPlayer.Volume = SliderVolume.Value;
+            // Kiểm tra null vì sự kiện có thể bắn lúc InitializeComponent() chưa tạo xong BtnMute
+            if (BtnMute == null) return;
+            if (SliderVolume.Value <= 0)
+            {
+                isMuted = true;
+                BtnMute.Content = "🔇";
+                BtnMute.ToolTip = "Bật tiếng";
+            }
+            else
+            {
+                isMuted = false;
+                previousVolume = SliderVolume.Value;
+                BtnMute.Content = "🔊";
+                BtnMute.ToolTip = "Tắt tiếng";
+            }
         }
 
         #endregion
