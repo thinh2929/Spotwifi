@@ -166,9 +166,9 @@ Spotwifi/
 - [x] Viết hàm `Previous()`: Quay lại bài hát trước đó.
 - [x] Xử lý sự kiện `MediaEnded`: Tự động chuyển phát bài kế tiếp khi bài hiện tại chạy hết.
 - [x] Viết thuật toán phát ngẫu nhiên (`Shuffle`): Trộn danh sách bài hát không trùng lặp.
-- [ ] Viết chế độ lặp lại (`Repeat`):
-  - [ ] Lặp lại 1 bài duy nhất (Repeat One).
-  - [ ] Tắt lặp lại (No Repeat).
+- [x] Viết chế độ lặp lại (`Repeat`):
+  - [x] Lặp lại 1 bài duy nhất (Repeat One).
+  - [x] Tắt lặp lại (No Repeat).
 
 #### Task 3.2: Đồng bộ thanh tiến trình phát nhạc (Seek bar) & Âm lượng
 - [x] Cấu hình `DispatcherTimer` chạy ngầm (chu kỳ 500ms) để cập nhật vị trí bài hát.

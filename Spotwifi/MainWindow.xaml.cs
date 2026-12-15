@@ -375,15 +375,27 @@ namespace Spotwifi
         private void Slider_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             isUserDraggingSlider = true;
+            progressTimer.Stop();
+        }
+
+        private void Slider_PreviewMouseUp(object sender, MouseButtonEventArgs e)
+        {
+            if (isUserDraggingSlider)
+            {
+                mediaPlayer.Position = TimeSpan.FromSeconds(SliderProgress.Value);
+                TxtCurrentTime.Text = TimeSpan.FromSeconds(SliderProgress.Value).ToString(@"mm\:ss");
+                isUserDraggingSlider = false;
+
+                if (isPlaying)
+                    progressTimer.Start(); // Bật lại timer sau khi nhả chuột
+            }
         }
 
         private void SliderProgress_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (isUserDraggingSlider)
             {
-                mediaPlayer.Position = TimeSpan.FromSeconds(SliderProgress.Value);
-                TxtCurrentTime.Text = mediaPlayer.Position.ToString(@"mm\:ss");
-                isUserDraggingSlider = false;
+                TxtCurrentTime.Text = TimeSpan.FromSeconds(SliderProgress.Value).ToString(@"mm\:ss");
             }
         }
 
