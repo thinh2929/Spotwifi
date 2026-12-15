@@ -331,6 +331,10 @@
                         <Button x:Name="BtnPlayPause" Content="▶" Width="48" Height="36"
                                 Margin="6,0" FontSize="16" FontWeight="Bold" Click="BtnPlayPause_Click"/>
                         <Button Content="⏭" Width="36" Height="32" Margin="3" FontSize="14" Click="BtnNext_Click"/>
+                        <Button x:Name="BtnRepeat" Content="🔁" Width="36" Height="32" Margin="3"
+                            FontSize="13" Cursor="Hand" Background="Transparent" BorderThickness="0"
+                            Foreground="#6C757D" ToolTip="Chế độ lặp: Tắt"
+                            Click="BtnRepeat_Click"/>
                     </StackPanel>
 
                     <!-- Âm lượng -->

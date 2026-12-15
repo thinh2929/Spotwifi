@@ -32,6 +32,15 @@ namespace Spotwifi
         private bool isShuffle = false;
         private List<Song> shuffledSongs = new List<Song>();
         private Random rng = new Random();
+
+        private RepeatMode repeatMode = RepeatMode.None;
+        private enum RepeatMode
+            {
+                None, // Tắt lặp lại (No Repeat)
+                //All,  // Lặp lại toàn bộ danh sách (Repeat All)
+                One   // Lặp lại 1 bài duy nhất (Repeat One)
+            }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -130,7 +139,7 @@ namespace Spotwifi
         {
             var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
             int idx = targetList.IndexOf(song);
-            bQueue.ItemsSource = idx >= 0 ? targetList.Skip(idx + 1).ToList() : new List<Song>();  L
+            LbQueue.ItemsSource = idx >= 0 ? targetList.Skip(idx + 1).ToList() : new List<Song>();
         }
 
         #endregion
@@ -321,8 +330,37 @@ namespace Spotwifi
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
+                if (currentSong == null || allSongMaster.Count == 0) return;
+
+                // 1. Repeat One: phát lại chính bài hiện tại
+                if (repeatMode == RepeatMode.One)
+                {
+                    mediaPlayer.Position = TimeSpan.Zero;
+                    mediaPlayer.Play();
+                    SliderProgress.Value = 0;
+                    TxtCurrentTime.Text = "00:00";
+                    return;
+                }
+
+                var targetList = isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : allSongMaster;
+                int currentIndex = targetList.IndexOf(currentSong);
+
+                // 2. No Repeat: nếu đang ở bài cuối thì dừng hẳn
+                if (repeatMode == RepeatMode.None && currentIndex >= targetList.Count - 1)
+                {
+                    mediaPlayer.Stop();
+                    isPlaying = false;
+                    BtnPlayPause.Content = "▶";
+                    progressTimer.Stop();
+                    SliderProgress.Value = 0;
+                    TxtCurrentTime.Text = "00:00";
+                    return;
+                }
+
+                // 3. Còn bài tiếp theo hoặc đang Repeat All -> chuyển bài kế tiếp
                 BtnNext_Click(this, new RoutedEventArgs());
             });
+
         }
 
         private void ProgressTimer_Tick(object? sender, EventArgs e)
@@ -416,6 +454,37 @@ namespace Spotwifi
             if (currentSong != null)
             {
                 CapNhatQueueSidebar(currentSong);
+            }
+        }
+
+        #endregion
+
+        #region Repeat Logic
+
+        private void BtnRepeat_Click(object sender, RoutedEventArgs e)
+        {
+            // Xoay vòng: Tắt -> Lặp tất cả -> Lặp 1 bài -> Tắt
+            repeatMode = repeatMode switch
+            {
+                RepeatMode.None => RepeatMode.One,
+                _               => RepeatMode.None
+            };
+
+            switch (repeatMode)
+            {
+                case RepeatMode.None:
+                    BtnRepeat.Content = "🔁";
+                    BtnRepeat.Foreground = new SolidColorBrush(Color.FromRgb(0x6C, 0x75, 0x7D));
+                    BtnRepeat.FontWeight = FontWeights.Normal;
+                    BtnRepeat.ToolTip = "Chế độ lặp: Tắt";
+                    break;
+
+                case RepeatMode.One:
+                    BtnRepeat.Content = "🔂";
+                    BtnRepeat.Foreground = new SolidColorBrush(Color.FromRgb(0x1D, 0xB9, 0x54));
+                    BtnRepeat.FontWeight = FontWeights.Bold;
+                    BtnRepeat.ToolTip = "Chế độ lặp: 1 bài";
+                    break;
             }
         }
 
