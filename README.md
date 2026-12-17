@@ -21,14 +21,14 @@ Giao diện ứng dụng được thiết kế theo phong cách **Spotify Deskto
 ## 👥 2. Thành viên nhóm & Phân công nhiệm vụ
 
 * **Môn học:** Lập trình trực quan (LTTQ)
-* **Lớp:** `[Nhập mã lớp / Tên lớp tại đây - VD: IT008.O12]`
-* **Giảng viên hướng dẫn:** `[Họ và tên Giảng viên hướng dẫn]`
+* **Lớp:** `IT008.R14]`
+* **Giảng viên hướng dẫn:** `Võ Tuấn Kiệt`
 
 | STT | Họ và tên | MSSV | Vai trò | Nhiệm vụ chính đảm nhiệm |
 | :-: | :--- | :---: | :--- | :--- |
-| **1** | **[Họ và tên Thành viên 1]** *(Trưởng nhóm)* | `[MSSV 1]` | **Backend & Database** | • Thiết kế CSDL SQL Server (Bảng `Songs`, `Playlists`).<br>• Module đọc Metadata & Cover Art file MP3 (`TagLibSharp`).<br>• Xây dựng tầng dữ liệu (`DatabaseHelper`, `SongService`). |
-| **2** | **[Họ và tên Thành viên 2]** | `[MSSV 2]` | **WPF UI/UX Designer** | • Thiết kế giao diện phong cách Spotify Dark Theme.<br>• Bố cục 3 vùng: Sidebar, Main Content, Bottom Player Bar.<br>• Custom Styles cho Slider, ScrollViewer, Button, DataGrid. |
-| **3** | **[Họ và tên Thành viên 3]** | `[MSSV 3]` | **Audio Engine & Tester/Reporter** | • Lập trình bộ máy phát nhạc (`MediaPlayer`, Shuffle, Repeat).<br>• DispatcherTimer đồng bộ thanh tua nhạc và âm lượng.<br>• Tính năng Live Search, Viết báo cáo Word & Slide thuyết trình. |
+| **1** | **Phạm Võ Hoàn Thiện** | `25521754` | **Backend & Database** | • Thiết kế CSDL SQL Server (Bảng `Songs`, `Playlists`).<br>• Module đọc Metadata & Cover Art file MP3 (`TagLibSharp`).<br>• Xây dựng tầng dữ liệu (`DatabaseHelper`, `SongService`). |
+| **2** | **Trần Khả Vy** | `25522117` | **WPF UI/UX Designer** | • Thiết kế giao diện phong cách Spotify Dark Theme.<br>• Bố cục 3 vùng: Sidebar, Main Content, Bottom Player Bar.<br>• Custom Styles cho Slider, ScrollViewer, Button, DataGrid. |
+| **3** | **Ngô Anh Thịnh** | `25521768` | **Audio Engine & Tester/Reporter** | • Lập trình bộ máy phát nhạc (`MediaPlayer`, Shuffle, Repeat).<br>• DispatcherTimer đồng bộ thanh tua nhạc và âm lượng.<br>• Tính năng Live Search, Viết báo cáo Word & Slide thuyết trình. |
 
 > 📌 *Kế hoạch chi tiết và tiến độ từng đầu việc được theo dõi tại file [`PHAN_CONG_NHIEM_VU.md`](PHAN_CONG_NHIEM_VU.md).*
 
