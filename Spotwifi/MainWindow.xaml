@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Spotwifi"
         mc:Ignorable="d"
+        PreviewKeyDown="Window_PreviewKeyDown"
         Title="Spotwifi" Height="650" Width="1100" MinWidth="800" MinHeight="500">
 
     <!-- Thiện thêm ảnh mặc định đĩa than cho bài hát -->
@@ -298,7 +299,11 @@
                             Minimum="0" Maximum="100"
                             Margin="8,0" VerticalAlignment="Center" Cursor="Hand"
                             PreviewMouseDown="Slider_PreviewMouseDown"
-                            ValueChanged="SliderProgress_ValueChanged"/>
+                            PreviewMouseUp="Slider_PreviewMouseUp"
+                            ValueChanged="SliderProgress_ValueChanged"
+                            IsMoveToPointEnabled="True"
+                            LostMouseCapture="Slider_LostMouseCapture"
+                            />
                     <TextBlock x:Name="TxtTotalTime" Grid.Column="2" Text="00:00"
                                HorizontalAlignment="Right" VerticalAlignment="Center"
                                FontSize="11" Foreground="#6C757D"/>
@@ -331,13 +336,24 @@
                         <Button x:Name="BtnPlayPause" Content="▶" Width="48" Height="36"
                                 Margin="6,0" FontSize="16" FontWeight="Bold" Click="BtnPlayPause_Click"/>
                         <Button Content="⏭" Width="36" Height="32" Margin="3" FontSize="14" Click="BtnNext_Click"/>
+                        <Button x:Name="BtnRepeat" Content="🔁" Width="36" Height="32" Margin="3"
+                            FontSize="13" Cursor="Hand" Background="Transparent" BorderThickness="0"
+                            Foreground="#6C757D" ToolTip="Chế độ lặp: Tắt"
+                            Click="BtnRepeat_Click"/>
                     </StackPanel>
 
                     <!-- Âm lượng -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal"
                                 HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <TextBlock Text="🔊" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13"/>
+                        <Button x:Name="BtnMute" Content="🔊"
+                                Width="30" Height="28" Margin="0,0,6,0"
+                                FontSize="13" Cursor="Hand"
+                                Background="Transparent" BorderThickness="0"
+                                ToolTip="Tắt tiếng"
+                                Click="BtnMute_Click"/>
                         <Slider x:Name="SliderVolume" Width="100" Minimum="0" Maximum="1" Value="0.7"
+                                SmallChange="0.05" LargeChange="0.1"
+                                IsMoveToPointEnabled="True"
                                 VerticalAlignment="Center" Cursor="Hand"
                                 ValueChanged="SliderVolume_ValueChanged"/>
                     </StackPanel>

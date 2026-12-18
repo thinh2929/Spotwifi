@@ -80,10 +80,10 @@ Spotwifi/
 #### Task 1.2: Module Import & Đọc Metadata MP3 (`TagLibService.cs`)
 - [x] Viết hàm mở hộp thoại chọn 1 hoặc nhiều file MP3 (`OpenFileDialog`).
 - [x] Viết hàm mở hộp thoại chọn thư mục nhạc MP3 (`OpenFolderDialog`).
-- [ ] Bóc tách thông tin bài hát bằng `TagLibSharp`: Tên bài, Nghệ sĩ, Album, Thời lượng.
-- [ ] Xử lý trích xuất ảnh bìa (`TagLib.IPicture`): chuyển đổi thành `BitmapImage` hoặc lưu cache ra thư mục máy.
-- [ ] Xử lý trường hợp ngoại lệ: File thiếu thông tin (gán tên file làm tiêu đề, nghệ sĩ "Unknown Artist", gán ảnh bìa đĩa than mặc định).
-- [ ] Tạo hàm sinh mã bài hát tự động tăng (`0001`, `0002`...).
+- [x] Bóc tách thông tin bài hát bằng `TagLibSharp`: Tên bài, Nghệ sĩ, Album, Thời lượng.
+- [x] Xử lý trích xuất ảnh bìa (`TagLib.IPicture`): chuyển đổi thành `BitmapImage` hoặc lưu cache ra thư mục máy.
+- [x] Xử lý trường hợp ngoại lệ: File thiếu thông tin (gán tên file làm tiêu đề, nghệ sĩ "Unknown Artist", gán ảnh bìa đĩa than mặc định).
+- [x] Tạo hàm sinh mã bài hát tự động tăng (`0001`, `0002`...).
 
 #### Task 1.3: Tầng dịch vụ dữ liệu (`SongService.cs` & `PlaylistService.cs`)
 - [ ] Viết hàm `GetAllSongs()` lấy toàn bộ bài hát từ SQL Server hiển thị lên giao diện.
@@ -111,11 +111,11 @@ Spotwifi/
   - Điểm nhấn xanh Spotify: `#1DB954`, Hover: `#1ED760`
   - Màu chữ chính: `#FFFFFF`, Màu chữ phụ: `#B3B3B3`
 - [x] Tạo file `Resources/Styles.xaml`:
-  - [ ] Custom `ScrollViewer`: Thanh cuộn mỏng, màu tối hiện đại, ẩn mũi tên.
-  - [ ] Custom `Slider` cho Seek Bar (thanh tiến trình nhạc): Đường line mỏng, chấm tròn thumb đổi màu khi rê chuột.
-  - [ ] Custom `Slider` cho Volume: Thanh trượt nhỏ gọn, màu xanh lá khi kéo.
-  - [ ] Custom `Button`: Bo góc tròn (CornerRadius 20px), hiệu ứng hover đổi màu nền.
-  - [ ] Custom `TextBox`: Khung bo tròn, nền xám tối, chữ trắng, placeholder mờ.
+  - [x] Custom `ScrollViewer`: Thanh cuộn mỏng, màu tối hiện đại, ẩn mũi tên.
+  - [x] Custom `Slider` cho Seek Bar (thanh tiến trình nhạc): Đường line mỏng, chấm tròn thumb đổi màu khi rê chuột.
+  - [x] Custom `Slider` cho Volume: Thanh trượt nhỏ gọn, màu xanh lá khi kéo.
+  - [x] Custom `Button`: Bo góc tròn (CornerRadius 20px), hiệu ứng hover đổi màu nền.
+  - [x] Custom `TextBox`: Khung bo tròn, nền xám tối, chữ trắng, placeholder mờ.
 
 #### Task 2.2: Thiết kế bố cục chính `MainWindow.xaml`
 - [ ] Thiết kế thanh tiêu đề ứng dụng (Window Header): Nút Thu nhỏ, Phóng to, Đóng theo phong cách phẳng (Flat).
@@ -166,26 +166,26 @@ Spotwifi/
 - [x] Viết hàm `Previous()`: Quay lại bài hát trước đó.
 - [x] Xử lý sự kiện `MediaEnded`: Tự động chuyển phát bài kế tiếp khi bài hiện tại chạy hết.
 - [x] Viết thuật toán phát ngẫu nhiên (`Shuffle`): Trộn danh sách bài hát không trùng lặp.
-- [ ] Viết chế độ lặp lại (`Repeat`):
-  - [ ] Lặp lại 1 bài duy nhất (Repeat One).
-  - [ ] Tắt lặp lại (No Repeat).
+- [x] Viết chế độ lặp lại (`Repeat`):
+  - [x] Lặp lại 1 bài duy nhất (Repeat One).
+  - [x] Tắt lặp lại (No Repeat).
 
 #### Task 3.2: Đồng bộ thanh tiến trình phát nhạc (Seek bar) & Âm lượng
-- [ ] Cấu hình `DispatcherTimer` chạy ngầm (chu kỳ 500ms) để cập nhật vị trí bài hát.
-- [ ] Đồng bộ giá trị `mediaPlayer.Position` lên thanh trượt `SliderProgress`.
-- [ ] Cập nhật TextBlock thời gian hiện tại (`TxtCurrentTime`) và tổng thời lượng (`TxtTotalTime`).
-- [ ] Bắt sự kiện kéo tua nhạc (`Slider_PreviewMouseDown`, `SliderProgress_ValueChanged`):
+- [x] Cấu hình `DispatcherTimer` chạy ngầm (chu kỳ 500ms) để cập nhật vị trí bài hát.
+- [x] Đồng bộ giá trị `mediaPlayer.Position` lên thanh trượt `SliderProgress`.
+- [x] Cập nhật TextBlock thời gian hiện tại (`TxtCurrentTime`) và tổng thời lượng (`TxtTotalTime`).
+- [x] Bắt sự kiện kéo tua nhạc (`Slider_PreviewMouseDown`, `SliderProgress_ValueChanged`):
   - Tạm dừng timer khi người dùng đang giữ chuột kéo thanh tua.
   - Áp dụng thời gian tua mới vào `mediaPlayer.Position` khi nhả chuột.
-- [ ] Bắt sự kiện thanh âm lượng (`SliderVolume_ValueChanged`): Thay đổi `mediaPlayer.Volume` (từ 0.0 đến 1.0).
-- [ ] Viết tính năng Bật/Tắt tiếng (Mute/Unmute): Lưu lại mức âm lượng trước khi bấm mute để phục hồi khi unmute.
+- [x] Bắt sự kiện thanh âm lượng (`SliderVolume_ValueChanged`): Thay đổi `mediaPlayer.Volume` (từ 0.0 đến 1.0).
+- [x] Viết tính năng Bật/Tắt tiếng (Mute/Unmute): Lưu lại mức âm lượng trước khi bấm mute để phục hồi khi unmute.
 
 #### Task 3.3: Tính năng tương tác & Tìm kiếm thời gian thực
-- [ ] Xử lý sự kiện Double-click vào dòng bài hát trên bảng (`DgSongs_MouseDoubleClick`) để phát bài ngay lập tức.
-- [ ] Lập trình Live Search (`TxtSearch_TextChanged`):
+- [x] Xử lý sự kiện Double-click vào dòng bài hát trên bảng (`DgSongs_MouseDoubleClick`) để phát bài ngay lập tức.
+- [x] Lập trình Live Search (`TxtSearch_TextChanged`):
   - Lọc danh sách bài hát theo Tên bài hát, Nghệ sĩ hoặc Album ngay khi người dùng gõ ký tự.
   - Cập nhật lại `ObservableCollection<Song>` hiển thị mà không gây giật lag.
-- [ ] Xử lý phím tắt cơ bản (Space: Play/Pause, Mũi tên trái/phải: Tua 5s, Mũi tên lên/xuống: Âm lượng).
+- [x] Xử lý phím tắt cơ bản (Space: Play/Pause, Mũi tên trái/phải: Tua 5s, Mũi tên lên/xuống: Âm lượng).
 
 #### Task 3.4: Kiểm thử ứng dụng, Viết Báo cáo & Slide thuyết trình
 - [ ] **Kiểm thử hệ thống (Testing):**
@@ -244,14 +244,14 @@ public class Song
 ### Tuần 1: Setup dự án, Sửa lỗi build & Khởi tạo CSDL
 - [x] Sửa triệt để 9 lỗi biên dịch ban đầu trong `MainWindow.xaml.cs`.
 - [x] Tạo file `.gitignore` và thiết lập kho Git / GitHub.
-- [ ] Thành viên 1: Cài `Microsoft.Data.SqlClient`, tạo CSDL `SpotwifiDB` và `DatabaseHelper.cs`.
-- [ ] Thành viên 2: Tạo `Colors.xaml`, `Styles.xaml` phong cách Spotify Dark Theme.
-- [ ] Thành viên 3: Khởi tạo khung `AudioPlayerService.cs`, thử nghiệm phát nhạc MP3 cơ bản.
+- [x] Thành viên 1: Cài `Microsoft.Data.SqlClient`, tạo CSDL `SpotwifiDB` và `DatabaseHelper.cs`.
+- [x] Thành viên 2: Tạo `Colors.xaml`, `Styles.xaml` phong cách Spotify Dark Theme.
+- [x] Thành viên 3: Khởi tạo khung `AudioPlayerService.cs`, thử nghiệm phát nhạc MP3 cơ bản.
 
 ### Tuần 2: Xử lý MP3, Lưu trữ CSDL & Dựng giao diện chính
 - [ ] Thành viên 1: Hoàn thiện `TagLibService.cs` bóc tách tag MP3 & hàm lưu bài hát vào CSDL.
 - [ ] Thành viên 2: Hoàn thiện giao diện Sidebar, bảng bài hát chuẩn Spotify và Bottom Player bar.
-- [ ] Thành viên 3: Hoàn thiện Timer cập nhật Seek Bar, Play/Pause/Next/Prev, thanh âm lượng.
+- [x] Thành viên 3: Hoàn thiện Timer cập nhật Seek Bar, Play/Pause/Next/Prev, thanh âm lượng.
 
 ### Tuần 3: Quản lý Playlist, Tìm kiếm & Tính năng nâng cao
 - [ ] Thành viên 1: Hoàn thiện chức năng Playlist (CRUD Playlist & thêm bài vào playlist).
