@@ -144,7 +144,7 @@ namespace Spotwifi.Database
 
         public int DeleteSong(string songId)
         {
-            string sql = "DELETE FROM Songs WHERE Id = @Id";
+            string sql = "EXEC dbo.sp_DeleteSong @Id";
 
             SqlParameter[] parameters =
             {
@@ -156,5 +156,92 @@ namespace Spotwifi.Database
 
             return DatabaseHelper.ExecuteNonQuery(sql, parameters);
         }
+
+        public int ToggleFavorite(string songId, bool isFavorite)
+        {
+            string sql = "EXEC dbo.sp_ToggleFavorite @SongId, @IsFavorite";
+
+            SqlParameter[] parameters = {
+                new SqlParameter("@SongId", SqlDbType.NVarChar, 10)
+                {
+                    Value = songId
+                },
+
+                new SqlParameter("@IsFavorite", SqlDbType.Bit)
+                {
+                    Value = isFavorite
+                }
+            };
+            return DatabaseHelper.ExecuteNonQuery(sql, parameters);
+        }
+
+        public List<Song> GetFavoriteSongs()
+        {
+            // Gọi Stored Procedure lấy bài hát yêu thích
+            DataTable dt = DatabaseHelper.ExecuteQuery(
+                "EXEC dbo.sp_GetFavoriteSongs;"
+            );
+
+            List<Song> songs = new List<Song>();
+
+            // Chuyển từng dòng dữ liệu thành đối tượng Song
+            foreach (DataRow row in dt.Rows)
+            {
+                string filePath = Convert.ToString(row["FilePath"]) ?? "";
+
+                Song song = new Song
+                {
+                    Id = Convert.ToString(row["Id"]) ?? "",
+
+                    Title = string.IsNullOrWhiteSpace(Convert.ToString(row["Title"]))
+                            ? Path.GetFileNameWithoutExtension(filePath)
+                            : Convert.ToString(row["Title"])!,
+
+                    Artist = string.IsNullOrWhiteSpace(Convert.ToString(row["Artist"]))
+                             ? "Unknown Artist"
+                             : Convert.ToString(row["Artist"])!,
+
+                    Album = string.IsNullOrWhiteSpace(Convert.ToString(row["Album"]))
+                            ? "Unknown Album"
+                            : Convert.ToString(row["Album"])!,
+
+                    Duration = TimeSpan.FromSeconds(
+                        Convert.ToInt32(row["DurationSeconds"])
+                    ),
+
+                    FilePath = filePath,
+
+                    CoverImagePath = row.IsNull("CoverImagePath")
+                                     ? null
+                                     : Convert.ToString(row["CoverImagePath"]),
+
+                    DateAdded = Convert.ToDateTime(row["DateAdded"])
+                };
+
+                songs.Add(song);
+            }
+            return songs;
+        }
+
+        public int CreatePlaylist(string name, string description)
+        {
+            string sql = "EXEC dbo.sp_CreatePlaylist @Name, @Description";
+
+            SqlParameter[] parameters = {
+                new SqlParameter("@Name", SqlDbType.NVarChar, 255)
+                {
+                    Value = name
+                },
+
+                new SqlParameter("@Description", SqlDbType.NVarChar, 500)
+                {
+                    Value = (object)description ?? DBNull.Value
+                }
+            };
+            return Convert.ToInt32(
+                DatabaseHelper.ExecuteScalar(sql, parameters)
+            );
+        }
     }
 }
+

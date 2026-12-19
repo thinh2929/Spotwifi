@@ -62,6 +62,7 @@ END
 GO
 GO
 
+-- 5. Store Procedure
 CREATE OR ALTER PROCEDURE sp_GetAllSongs
 AS
 BEGIN 
@@ -98,5 +99,66 @@ BEGIN
         @FilePath,
         @CoverImagePath
     );
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_DeleteSong
+    @Id NVARCHAR(10)
+AS
+BEGIN
+    DELETE FROM Songs
+    WHERE Id = @Id;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_ToggleFavorite
+    @SongId NVARCHAR(10),
+    @IsFavorite BIT
+AS
+BEGIN
+    IF @IsFavorite = 1
+    BEGIN
+        -- Chỉ thêm nếu bài hát chưa nằm trong Favorites
+        IF NOT EXISTS (
+            SELECT 1
+            FROM Playlist_Songs
+            WHERE PlaylistId = 1 AND SongId = @SongId
+        )
+        BEGIN
+            INSERT INTO Playlist_Songs (PlaylistId, SongId)
+            VALUES (1, @SongId);
+        END
+    END
+    ELSE
+    BEGIN
+        -- Bỏ bài hát khỏi Favorites
+        DELETE FROM Playlist_Songs
+        WHERE PlaylistId = 1 AND SongId = @SongId;
+    END
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_GetFavoriteSongs
+AS
+BEGIN
+    SELECT Songs.*
+    FROM Songs
+    INNER JOIN Playlist_Songs
+        ON Songs.Id = Playlist_Songs.SongId
+    WHERE Playlist_Songs.PlaylistId = 1;
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_CreatePlaylist
+    @Name NVARCHAR(255),
+    @Description NVARCHAR(500)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO Playlists (Name, Description)
+    VALUES (@Name, @Description);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT);
 END
 GO
