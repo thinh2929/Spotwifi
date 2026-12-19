@@ -70,14 +70,14 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE sp_InsertSong 
-                    @Id NVARCHAR(10), 
-                    @Title NVARCHAR(100), 
-                    @Artist NVARCHAR(100), 
-                    @Album NVARCHAR(150), 
-                    @DurationSeconds INT, 
-                    @FilePath NVARCHAR(500), 
-                    @CoverImagePath NVARCHAR(500)
+CREATE OR ALTER PROCEDURE sp_InsertSong
+    @Id NVARCHAR(10),
+    @Title NVARCHAR(255),
+    @Artist NVARCHAR(255),
+    @Album NVARCHAR(255),
+    @DurationSeconds INT,
+    @FilePath NVARCHAR(1000),
+    @CoverImagePath NVARCHAR(1000)
 AS
 BEGIN
     INSERT INTO Songs (
@@ -87,7 +87,8 @@ BEGIN
         Album,
         DurationSeconds,
         FilePath,
-        CoverImagePath)
+        CoverImagePath
+    )
     VALUES (
         @Id,
         @Title,
@@ -95,6 +96,7 @@ BEGIN
         @Album,
         @DurationSeconds,
         @FilePath,
-        @CoverImagePath);
+        @CoverImagePath
+    );
 END
 GO
