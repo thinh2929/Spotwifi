@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
+using System.Security.RightsManagement;
 
 namespace Spotwifi.Database
 {
@@ -294,6 +295,60 @@ namespace Spotwifi.Database
                 }
             };
             return DatabaseHelper.ExecuteNonQuery(sql, parameters);
+        }
+
+        public List<Song> GetSongsByPlaylistId(int playlistId)
+        {
+            string sql = "EXEC sp_GetSongsByPlaylistId @PlaylistId";
+
+            SqlParameter[] parameters =
+            {
+                new SqlParameter("@PlaylistId", SqlDbType.Int)
+                {
+                    Value = playlistId
+                }
+            };
+
+            // Lấy dữ liệu từ Database
+            DataTable dt = DatabaseHelper.ExecuteQuery(sql, parameters);
+            List<Song> songs = new List<Song>();
+
+            //Chuyển từng dòng dữ liệu thành đối tượng Song
+            foreach (DataRow row in dt.Rows)
+            {
+                string filePath = Convert.ToString(row["FilePath"]) ?? "";
+
+                Song song = new Song
+                {
+                    Id = Convert.ToString(row["Id"]) ?? "",
+
+                    Title = string.IsNullOrWhiteSpace(Convert.ToString(row["Title"]))
+                            ? Path.GetFileNameWithoutExtension(filePath)
+                            : Convert.ToString(row["Title"])!,
+
+                    Artist = string.IsNullOrWhiteSpace(Convert.ToString(row["Artist"]))
+                             ? "Unknown Artist"
+                             : Convert.ToString(row["Artist"])!,
+
+                    Album = string.IsNullOrWhiteSpace(Convert.ToString(row["Album"]))
+                            ? "Unknown Album"
+                            : Convert.ToString(row["Album"])!,
+
+                    Duration = TimeSpan.FromSeconds(
+                        Convert.ToInt32(row["DurationSeconds"])
+                    ),
+
+                    FilePath = filePath,
+
+                    CoverImagePath = row.IsNull("CoverImagePath")
+                                     ? null
+                                     : Convert.ToString(row["CoverImagePath"]),
+
+                    DateAdded = Convert.ToDateTime(row["DateAdded"])
+                };
+                songs.Add(song);
+            }
+            return songs;
         }
     }
 }

@@ -201,3 +201,14 @@ BEGIN
         AND SongId = @SongId;
 END
 GO
+
+CREATE OR ALTER PROCEDURE sp_GetSongsByPlaylistId
+    @PlaylistId INT
+AS 
+BEGIN 
+    SELECT *
+    FROM Songs
+    INNER JOIN Playlist_Songs ON Songs.Id = Playlist_Songs.SongId
+    WHERE Playlist_Songs.PlaylistId = @PlaylistId
+END
+GO
