@@ -1,9 +1,7 @@
 using System;
 using System.Data;
 using Microsoft.Data.SqlClient;
-using System.Configuration;
 using Microsoft.Extensions.Configuration;
-using System.CodeDom;
 
 namespace Spotwifi.Database
 {
