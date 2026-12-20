@@ -14,6 +14,13 @@
     <Color x:Key="ColorSliderTrack">#4D4D4D</Color>
     <Color x:Key="ColorScrollThumb">#4D4D4D</Color>
     <Color x:Key="ColorScrollThumbHover">#7A7A7A</Color>
+    <Color x:Key="ColorBlack">#000000</Color>
+    <Color x:Key="ColorChip">#2A2A2A</Color>
+    <Color x:Key="ColorCircle">#1F1F1F</Color>
+    <Color x:Key="ColorRowSelected">#33334A</Color>
+    <Color x:Key="ColorMenuBorder">#3E3E3E</Color>
+    <Color x:Key="ColorDanger">#F15E6C</Color>
+    
 
     <!-- SolidColorBrushes -->
     <SolidColorBrush x:Key="BrushBackground" Color="{StaticResource ColorBackground}"/>
@@ -28,7 +35,14 @@
     <SolidColorBrush x:Key="BrushSliderTrack" Color="{StaticResource ColorSliderTrack}"/>
     <SolidColorBrush x:Key="BrushScrollThumb" Color="{StaticResource ColorScrollThumb}"/>
     <SolidColorBrush x:Key="BrushScrollThumbHover" Color="{StaticResource ColorScrollThumbHover}"/>
+    <SolidColorBrush x:Key="BrushBlack" Color="{StaticResource ColorBlack}"/>
+    <SolidColorBrush x:Key="BrushChip" Color="{StaticResource ColorChip}"/>
+    <SolidColorBrush x:Key="BrushCircle" Color="{StaticResource ColorCircle}"/>
+    <SolidColorBrush x:Key="BrushRowSelected" Color="{StaticResource ColorRowSelected}"/>
+    <SolidColorBrush x:Key="BrushMenuBorder" Color="{StaticResource ColorMenuBorder}"/>
+    <SolidColorBrush x:Key="BrushDanger" Color="{StaticResource ColorDanger}"/>
 
+    
 
 </ResourceDictionary>
 
