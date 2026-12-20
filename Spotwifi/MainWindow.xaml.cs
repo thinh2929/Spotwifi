@@ -45,9 +45,6 @@ namespace Spotwifi
         private bool isMuted = false;
         private double previousVolume = 0.7;
 
-        private bool isShuffle = false;
-        private List<Song> shuffledSongs = new List<Song>();
-        private Random rng = new Random();
         public MainWindow()
         {
             InitializeComponent();
