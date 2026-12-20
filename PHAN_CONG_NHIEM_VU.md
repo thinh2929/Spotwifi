@@ -93,8 +93,8 @@ Spotwifi/
 - [x] Viết hàm `ToggleFavorite(string songId, bool isFavorite)` cập nhật trạng thái yêu thích vào SQL Server.
 - [x] Viết hàm `GetFavoriteSongs()` lấy danh sách các bài hát đã thích.
 - [x] Viết hàm `CreatePlaylist(string name, string description)`.
-- [ ] Viết hàm `DeletePlaylist(int playlistId)`.
-- [ ] Viết hàm `AddSongToPlaylist(int playlistId, string songId)`.
+- [x] Viết hàm `DeletePlaylist(int playlistId)`.
+- [x] Viết hàm `AddSongToPlaylist(int playlistId, string songId)`.
 - [ ] Viết hàm `RemoveSongFromPlaylist(int playlistId, string songId)`.
 - [ ] Viết hàm `GetSongsByPlaylistId(int playlistId)`.
 
