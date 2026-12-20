@@ -87,7 +87,7 @@ namespace Spotwifi.Database
             }
 
             // Gọi Stored Procedure để thêm bài hát
-            string sql = "EXEC dbo.sp_InsertSong @Id, @Title, @Artist, @Album, @DurationSeconds, @FilePath, @CoverImagePath";
+            string sql = "EXEC sp_InsertSong @Id, @Title, @Artist, @Album, @DurationSeconds, @FilePath, @CoverImagePath";
 
             SqlParameter[] parameters = {
                 new SqlParameter("@Id", SqlDbType.NVarChar, 10)
@@ -144,7 +144,7 @@ namespace Spotwifi.Database
 
         public int DeleteSong(string songId)
         {
-            string sql = "EXEC dbo.sp_DeleteSong @Id";
+            string sql = "EXEC sp_DeleteSong @Id";
 
             SqlParameter[] parameters =
             {
@@ -159,7 +159,7 @@ namespace Spotwifi.Database
 
         public int ToggleFavorite(string songId, bool isFavorite)
         {
-            string sql = "EXEC dbo.sp_ToggleFavorite @SongId, @IsFavorite";
+            string sql = "EXEC sp_ToggleFavorite @SongId, @IsFavorite";
 
             SqlParameter[] parameters = {
                 new SqlParameter("@SongId", SqlDbType.NVarChar, 10)
@@ -179,7 +179,7 @@ namespace Spotwifi.Database
         {
             // Gọi Stored Procedure lấy bài hát yêu thích
             DataTable dt = DatabaseHelper.ExecuteQuery(
-                "EXEC dbo.sp_GetFavoriteSongs;"
+                "EXEC sp_GetFavoriteSongs;"
             );
 
             List<Song> songs = new List<Song>();
@@ -223,9 +223,9 @@ namespace Spotwifi.Database
             return songs;
         }
 
-        public int CreatePlaylist(string name, string description)
+        public int CreatePlaylist(string name, string? description)
         {
-            string sql = "EXEC dbo.sp_CreatePlaylist @Name, @Description";
+            string sql = "EXEC sp_CreatePlaylist @Name, @Description";
 
             SqlParameter[] parameters = {
                 new SqlParameter("@Name", SqlDbType.NVarChar, 255)
@@ -235,12 +235,65 @@ namespace Spotwifi.Database
 
                 new SqlParameter("@Description", SqlDbType.NVarChar, 500)
                 {
-                    Value = (object)description ?? DBNull.Value
+                    Value = (object?)description ?? DBNull.Value
                 }
             };
             return Convert.ToInt32(
                 DatabaseHelper.ExecuteScalar(sql, parameters)
             );
+        }
+
+        public int DeletePlaylist(int playlistId)
+        {
+            string sql = "EXEC sp_DeletePlaylist @PlaylistId";
+
+            SqlParameter[] parameters =
+            {
+                new SqlParameter("@PlaylistId", SqlDbType.Int)
+                {
+                    Value = playlistId
+                }
+            };
+
+            return DatabaseHelper.ExecuteNonQuery(sql, parameters);
+        }
+
+        public int AddSongToPlaylist(int playlistId, string songId)
+        {
+            string sql = "EXEC sp_AddSongToPlaylist @PlaylistId, @SongId";
+
+            SqlParameter[] parameters =
+            {
+                new SqlParameter("@Playlistid", SqlDbType.Int)
+                {
+                    Value = playlistId
+                },
+
+                new SqlParameter("@SongId", SqlDbType.NVarChar, 10)
+                {
+                    Value = songId
+                }
+            };
+            return DatabaseHelper.ExecuteNonQuery(sql, parameters);
+        }
+
+        public int DeleteSongFromPlaylist(int playlistId, string songId)
+        {
+            string sql = "EXEC sp_DeleteSongFromPlaylist @PlaylistId, @SongId";
+
+            SqlParameter[] parameters =
+            {
+                new SqlParameter("@PlaylistId", SqlDbType.Int)
+                {
+                    Value = playlistId
+                },
+
+                new SqlParameter("@SongId", SqlDbType.NVarChar, 10)
+                {
+                    Value = songId
+                }
+            };
+            return DatabaseHelper.ExecuteNonQuery(sql, parameters);
         }
     }
 }

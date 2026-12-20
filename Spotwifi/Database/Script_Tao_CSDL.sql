@@ -102,7 +102,7 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_DeleteSong
+CREATE OR ALTER PROCEDURE sp_DeleteSong
     @Id NVARCHAR(10)
 AS
 BEGIN
@@ -111,7 +111,7 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_ToggleFavorite
+CREATE OR ALTER PROCEDURE sp_ToggleFavorite
     @SongId NVARCHAR(10),
     @IsFavorite BIT
 AS
@@ -138,7 +138,7 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_GetFavoriteSongs
+CREATE OR ALTER PROCEDURE sp_GetFavoriteSongs
 AS
 BEGIN
     SELECT Songs.*
@@ -149,7 +149,7 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_CreatePlaylist
+CREATE OR ALTER PROCEDURE sp_CreatePlaylist
     @Name NVARCHAR(255),
     @Description NVARCHAR(500)
 AS
@@ -160,5 +160,44 @@ BEGIN
     VALUES (@Name, @Description);
 
     SELECT CAST(SCOPE_IDENTITY() AS INT);
+END
+GO
+
+CREATE OR ALTER PROCEDURE sp_DeletePlaylist
+    @PlaylistId INT
+AS
+BEGIN
+    DELETE FROM Playlists
+    WHERE PlaylistId = @PlaylistId
+      AND PlaylistId <> 1;
+END
+GO
+
+CREATE OR ALTER PROCEDURE sp_AddSongToPlaylist
+    @PlaylistId INT,
+    @SongId NVARCHAR(10)
+AS 
+BEGIN 
+    IF NOT EXISTS(
+        SELECT 1
+        FROM Playlist_Songs
+        WHERE PlaylistId = @Playlistid
+            AND SongId = @SongId
+    )
+    BEGIN 
+        INSERT INTO Playlist_Songs(PlaylistId, SongId)
+        VALUES(@PlaylistId, SongId);
+    END
+END
+GO
+
+CREATE OR ALTER PROCEDURE sp_DeleteSongFromPlaylist
+    @PlaylistId INT,
+    @SongId NVARCHAR(10)
+AS 
+BEGIN 
+    DELETE FROM Playlist_Songs
+    WHERE PlaylistId = @PlaylistId
+        AND SongId = @SongId;
 END
 GO
