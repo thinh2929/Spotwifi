@@ -86,13 +86,13 @@ Spotwifi/
 - [x] Tạo hàm sinh mã bài hát tự động tăng (`0001`, `0002`...).
 
 #### Task 1.3: Tầng dịch vụ dữ liệu (`SongService.cs` & `PlaylistService.cs`)
-- [ ] Viết hàm `GetAllSongs()` lấy toàn bộ bài hát từ SQL Server hiển thị lên giao diện.
-- [ ] Viết hàm `InsertSong(Song song)` và `InsertSongs(List<Song> songs)` lưu vào CSDL.
-- [ ] Xử lý chống thêm trùng bài hát dựa vào đường dẫn file (`FilePath`).
-- [ ] Viết hàm `DeleteSong(string songId)` xóa bài hát khỏi thư viện.
-- [ ] Viết hàm `ToggleFavorite(string songId, bool isFavorite)` cập nhật trạng thái yêu thích vào SQL Server.
-- [ ] Viết hàm `GetFavoriteSongs()` lấy danh sách các bài hát đã thích.
-- [ ] Viết hàm `CreatePlaylist(string name, string description)`.
+- [x] Viết hàm `GetAllSongs()` lấy toàn bộ bài hát từ SQL Server hiển thị lên giao diện.
+- [x] Viết hàm `InsertSong(Song song)` và `InsertSongs(List<Song> songs)` lưu vào CSDL.
+- [x] Xử lý chống thêm trùng bài hát dựa vào đường dẫn file (`FilePath`).
+- [x] Viết hàm `DeleteSong(string songId)` xóa bài hát khỏi thư viện.
+- [x] Viết hàm `ToggleFavorite(string songId, bool isFavorite)` cập nhật trạng thái yêu thích vào SQL Server.
+- [x] Viết hàm `GetFavoriteSongs()` lấy danh sách các bài hát đã thích.
+- [x] Viết hàm `CreatePlaylist(string name, string description)`.
 - [ ] Viết hàm `DeletePlaylist(int playlistId)`.
 - [ ] Viết hàm `AddSongToPlaylist(int playlistId, string songId)`.
 - [ ] Viết hàm `RemoveSongFromPlaylist(int playlistId, string songId)`.
