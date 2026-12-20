@@ -95,7 +95,7 @@ Spotwifi/
 - [x] Viết hàm `CreatePlaylist(string name, string description)`.
 - [x] Viết hàm `DeletePlaylist(int playlistId)`.
 - [x] Viết hàm `AddSongToPlaylist(int playlistId, string songId)`.
-- [ ] Viết hàm `RemoveSongFromPlaylist(int playlistId, string songId)`.
+- [x] Viết hàm `RemoveSongFromPlaylist(int playlistId, string songId)`.
 - [ ] Viết hàm `GetSongsByPlaylistId(int playlistId)`.
 
 ---
