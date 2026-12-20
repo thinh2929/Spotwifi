@@ -118,18 +118,18 @@ Spotwifi/
   - [x] Custom `TextBox`: Khung bo tròn, nền xám tối, chữ trắng, placeholder mờ.
 
 #### Task 2.2: Thiết kế bố cục chính `MainWindow.xaml`
-- [ ] Thiết kế thanh tiêu đề ứng dụng (Window Header): Nút Thu nhỏ, Phóng to, Đóng theo phong cách phẳng (Flat).
-- [ ] Thiết kế **Sidebar bên trái** (`UcSidebar.xaml`):
-  - [ ] Logo Spotwifi + Icon nốt nhạc.
-  - [ ] Cụm menu chính: Trang chủ (Home), Tìm kiếm (Search), Thư viện (Your Library).
-  - [ ] Cụm chức năng: Nút "Tạo Playlist", Mục "Bài hát yêu thích" (Liked Songs - icon trái tim gradient tím/xanh).
-  - [ ] Vùng danh sách các Playlist đã tạo của người dùng (hỗ trợ cuộn chuột mượt mà).
-- [ ] Thiết kế **Vùng nội dung chính (Main Content Area)**:
-  - [ ] Tạo vùng chứa linh hoạt (`ContentControl` hoặc `Frame`) để chuyển đổi giữa các màn hình con.
-- [ ] Thiết kế **Thanh Player cố định phía dưới** (`UcPlayerBottom.xaml`):
-  - [ ] Vùng trái: Ảnh bìa vuông nhỏ (56x56), Tên bài hát, Tên nghệ sĩ, Nút Trái tim (Like/Unlike).
-  - [ ] Vùng giữa: Cụm nút Play/Pause tròn lớn, Nút Prev, Nút Next, Nút Shuffle, Nút Repeat; Thanh tua nhạc (Seek bar) cùng nhãn thời gian 2 đầu (`01:25` - `03:45`).
-  - [ ] Vùng phải: Icon loa âm thanh, Thanh trượt Volume, Nút Mute.
+- [x] Thiết kế thanh tiêu đề ứng dụng (Window Header): Nút Thu nhỏ, Phóng to, Đóng theo phong cách phẳng (Flat).
+- [x] Thiết kế **Sidebar bên trái** (`UcSidebar.xaml`):
+  - [x] Logo Spotwifi + Icon nốt nhạc.
+  - [x] Cụm menu chính: Trang chủ (Home), Tìm kiếm (Search), Thư viện (Your Library).
+  - [x] Cụm chức năng: Nút "Tạo Playlist", Mục "Bài hát yêu thích" (Liked Songs - icon trái tim gradient tím/xanh).
+  - [x] Vùng danh sách các Playlist đã tạo của người dùng (hỗ trợ cuộn chuột mượt mà).
+- [x] Thiết kế **Vùng nội dung chính (Main Content Area)**:
+  - [x] Tạo vùng chứa linh hoạt (`ContentControl` hoặc `Frame`) để chuyển đổi giữa các màn hình con.
+- [x] Thiết kế **Thanh Player cố định phía dưới** (`UcPlayerBottom.xaml`):
+  - [x] Vùng trái: Ảnh bìa vuông nhỏ (56x56), Tên bài hát, Tên nghệ sĩ, Nút Trái tim (Like/Unlike).
+  - [x] Vùng giữa: Cụm nút Play/Pause tròn lớn, Nút Prev, Nút Next, Nút Shuffle, Nút Repeat; Thanh tua nhạc (Seek bar) cùng nhãn thời gian 2 đầu (`01:25` - `03:45`).
+  - [x] Vùng phải: Icon loa âm thanh, Thanh trượt Volume, Nút Mute.
 - [x] Thiết kế **Sidebar bên phải (Right Sidebar)** hiển thị thông tin bài hát & danh sách chờ:
   - [x] Nút toggle mở/đóng Sidebar phải (`BtnToggleSidebar` ◀/▶).
   - [x] Tab "Đang phát": Ảnh bìa lớn, tên bài hát, nghệ sĩ, album, thời lượng và ngày thêm.
