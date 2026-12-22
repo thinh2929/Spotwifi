@@ -1,0 +1,46 @@
+<Window x:Class="Spotwifi.Views.Dialogs.ChoosePlaylistDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thêm vào danh sách phát" Width="400" Height="440"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" WindowStyle="None"
+        Background="{DynamicResource BrushSurfaceHover}" Foreground="{DynamicResource BrushTextPrimary}" ShowInTaskbar="False">
+    <Border BorderBrush="{DynamicResource BrushMenuBorder}" BorderThickness="1" Padding="24,20,24,20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Thêm vào danh sách phát" FontSize="22" FontWeight="Black" Margin="0,0,0,14"
+                       MouseLeftButtonDown="Title_MouseLeftButtonDown"/>
+
+            <ListBox x:Name="LbPlaylists" Grid.Row="1" Style="{StaticResource PlainListBox}"
+                     MouseDoubleClick="LbPlaylists_MouseDoubleClick">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="10,8">
+                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource BrushTextPrimary}" FontSize="15" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding StatsText}" Foreground="{DynamicResource BrushTextSecondary}" FontSize="12"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <TextBlock x:Name="TxtNone" Grid.Row="1" Text="Bạn chưa có danh sách phát nào."
+                       Foreground="{DynamicResource BrushTextSecondary}" Visibility="Collapsed" Margin="10,8"/>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Button Content="+ Danh sách phát mới" Style="{StaticResource SpotifyButton}"
+                        HorizontalAlignment="Left" Padding="16,8" Click="BtnNew_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Hủy" Style="{StaticResource SpotifyButton}" BorderThickness="0"
+                            Padding="16,8" Margin="0,0,6,0" Click="BtnCancel_Click"/>
+                    <Button Content="Thêm" Style="{StaticResource AccentButton}" Padding="22,8"
+                            IsDefault="True" Click="BtnOk_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

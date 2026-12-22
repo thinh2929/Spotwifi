@@ -1,0 +1,63 @@
+<UserControl x:Class="Spotwifi.Views.Pages.UcPlaylists"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:uc="clr-namespace:Spotwifi.Views.UserControls">
+    <Border CornerRadius="8" Background="{DynamicResource BrushBackground}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Header lớn có gradient -->
+                <Border CornerRadius="8,8,0,0" Padding="24,32,24,24">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#5A3F8A" Offset="0"/>
+                            <GradientStop Color="#3E2C63" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Ảnh bìa 180x180 -->
+                        <ContentPresenter x:Name="CoverHost" Width="180" Height="180"
+                                          ContentTemplate="{StaticResource MediaCover}"/>
+
+                        <StackPanel Grid.Column="1" Margin="28,0,0,0" VerticalAlignment="Bottom">
+                            <TextBlock x:Name="TxtKind" Text="Danh sách phát công khai" Foreground="{DynamicResource BrushTextPrimary}" FontSize="14"/>
+                            <TextBlock x:Name="TxtName" Text="Tên danh sách" Foreground="{DynamicResource BrushTextPrimary}" FontSize="56"
+                                       FontWeight="Black" TextTrimming="CharacterEllipsis" Margin="0,4,0,8"/>
+                            <TextBlock x:Name="TxtDesc" Foreground="#E0D8EE" FontSize="15" TextTrimming="CharacterEllipsis"
+                                       Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource BrushPrimaryHover}"
+                                        VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtOwnerInitial" Text="L" Foreground="Black" FontWeight="Bold"
+                                               FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock x:Name="TxtOwner" Foreground="{DynamicResource BrushTextPrimary}" FontWeight="Bold" FontSize="15"
+                                           Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="  •  " Foreground="#E0D8EE" FontSize="15" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtStats" Foreground="#E0D8EE" FontSize="15"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Hàng nút -->
+                <StackPanel Orientation="Horizontal" Margin="24,20,24,16">
+                    <Button x:Name="BtnPlayAll" Style="{StaticResource GreenCircleButton}" Content="&#xE768;"
+                            ToolTip="Phát tất cả" Click="BtnPlayAll_Click"/>
+                    <Button x:Name="BtnMore" Style="{StaticResource GlyphButton}" Content="&#xE712;"
+                            FontSize="20" Width="44" Height="44" Margin="20,0,0,0" ToolTip="Tùy chọn khác"
+                            Click="BtnMore_Click"/>
+                </StackPanel>
+
+                <uc:UcSongList x:Name="SongList" ShowImportBar="True"/>
+                <Border Height="24"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>
