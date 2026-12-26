@@ -14,7 +14,7 @@ namespace Spotwifi.Views
 
         public LoginWindow()
         {
-            
+            InitializeComponent();
         }
 
         private void TxtUser_TextChanged(object sender, TextChangedEventArgs e)
