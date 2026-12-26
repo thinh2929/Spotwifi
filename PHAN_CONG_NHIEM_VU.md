@@ -137,20 +137,20 @@ Spotwifi/
   - [x] Đồng bộ thông tin và danh sách chờ theo bài hát đang phát trong hàm `UpdateSidebar()`.
 
 #### Task 2.3: Thiết kế các màn hình chi tiết (UserControls & Dialogs)
-- [ ] Thiết kế `UcSongList.xaml` (Bảng danh sách bài hát):
-  - [ ] Header bảng: `#`, Tiêu đề & Ca sĩ, Album, Ngày thêm, Thời lượng.
-  - [ ] Item template: Dòng hiển thị hover đổi màu `#282828`, số thứ tự chuyển thành nút Play khi hover.
-  - [ ] Nút chọn file/thư mục MP3 đặt ở vị trí trực quan trên đầu trang.
-- [ ] Thiết kế `UcPlaylists.xaml` (Chi tiết Playlist):
-  - [ ] Header lớn có Gradient đổi màu, ảnh bìa lớn (180x180), Tên playlist, số lượng bài hát, tổng thời lượng.
-  - [ ] Nút tròn xanh lá "Play All" lớn đặc trưng của Spotify.
-  - [ ] Bảng danh sách các bài hát trong playlist.
-- [ ] Thiết kế `UcSearch.xaml` (Trang tìm kiếm):
-  - [ ] Thanh Search lớn ở đầu trang với icon kính lúp.
-  - [ ] Danh sách kết quả tìm kiếm hiển thị dạng lưới hoặc bảng.
-- [ ] Thiết kế Dialog & ContextMenu:
-  - [ ] Popup Dialog "Tạo Playlist mới" (Nhập tên playlist, mô tả).
-  - [ ] ContextMenu chuột phải khi click vào bài hát: "Phát bài", "Thêm vào Playlist", "Yêu thích", "Xóa".
+- [x] Thiết kế `UcSongList.xaml` (Bảng danh sách bài hát):
+  - [x] Header bảng: `#`, Tiêu đề & Ca sĩ, Album, Ngày thêm, Thời lượng.
+  - [x] Item template: Dòng hiển thị hover đổi màu `#282828`, số thứ tự chuyển thành nút Play khi hover.
+  - [x] Nút chọn file/thư mục MP3 đặt ở vị trí trực quan trên đầu trang.
+- [x] Thiết kế `UcPlaylists.xaml` (Chi tiết Playlist):
+  - [x] Header lớn có Gradient đổi màu, ảnh bìa lớn (180x180), Tên playlist, số lượng bài hát, tổng thời lượng.
+  - [x] Nút tròn xanh lá "Play All" lớn đặc trưng của Spotify.
+  - [x] Bảng danh sách các bài hát trong playlist.
+- [x] Thiết kế `UcSearch.xaml` (Trang tìm kiếm):
+  - [x] Thanh Search lớn ở đầu trang với icon kính lúp.
+  - [x] Danh sách kết quả tìm kiếm hiển thị dạng lưới hoặc bảng.
+- [x] Thiết kế Dialog & ContextMenu:
+  - [x] Popup Dialog "Tạo Playlist mới" (Nhập tên playlist, mô tả).
+  - [x] ContextMenu chuột phải khi click vào bài hát: "Phát bài", "Thêm vào Playlist", "Yêu thích", "Xóa".
 
 ---
 
