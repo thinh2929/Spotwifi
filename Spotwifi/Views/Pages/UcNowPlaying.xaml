@@ -47,9 +47,6 @@
                         <TextBlock x:Name="TxtInfo" Foreground="#A99CC0" FontSize="14" Margin="0,4,0,0"
                                    TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
-                    <Button x:Name="BtnLike" Style="{StaticResource GlyphButton}" Content="&#xEB51;"
-                            FontSize="22" Width="44" Height="44" HorizontalAlignment="Right"
-                            VerticalAlignment="Center" Click="BtnLike_Click" ToolTip="Yêu thích"/>
                 </Grid>
             </Grid>
 

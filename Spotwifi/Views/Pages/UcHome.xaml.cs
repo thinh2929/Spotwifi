@@ -19,26 +19,13 @@ namespace Spotwifi.Views.Pages
             InitializeComponent();
         }
 
-        /// <param name="quick">Các ô nhỏ phía trên (tối đa 8)</param>
-        /// <param name="section1">Danh sách phát của người dùng (tối đa 5)</param>
-        /// <param name="section2">Album / nghệ sĩ gợi ý (tối đa 5)</param>
         public void Load(IReadOnlyList<MediaItem> quick, IReadOnlyList<MediaItem> section1,
                          IReadOnlyList<MediaItem> section2, bool hasSongs)
         {
-            PanelEmpty.Visibility = hasSongs ? Visibility.Collapsed : Visibility.Visible;
-            PanelContent.Visibility = hasSongs ? Visibility.Visible : Visibility.Collapsed;
-
-            TxtSection1.Text = $"Dành riêng cho {UserProfile.Current.FirstName}";
-            QuickItems.ItemsSource = quick.Take(8).ToList();
-            Section1Items.ItemsSource = section1.Take(5).ToList();
-            Section2Items.ItemsSource = section2.Take(5).ToList();
-            Section2Header.Visibility = section2.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void Card_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is FrameworkElement fe && fe.Tag is MediaItem item)
-                ItemOpened?.Invoke(item);
         }
 
         private void BtnShowAll_Click(object sender, RoutedEventArgs e) => ShowAllRequested?.Invoke();
@@ -47,8 +34,6 @@ namespace Spotwifi.Views.Pages
         // Chip: chỉ cho phép chọn một
         private void Chip_Click(object sender, RoutedEventArgs e)
         {
-            foreach (var chip in new[] { ChipAll, ChipMusic, ChipPodcast })
-                chip.IsChecked = ReferenceEquals(chip, sender);
         }
     }
 }

@@ -101,7 +101,6 @@ namespace Spotwifi
             PlayerBar.BtnPlayPause.Click += BtnPlayPause_Click;
             PlayerBar.BtnNext.Click += BtnNext_Click;
             PlayerBar.BtnRepeat.Click += BtnRepeat_Click;
-            PlayerBar.BtnLike.Click += BtnLike_Click;
             PlayerBar.BtnNowPlaying.Click += BtnNowPlaying_Click;
             PlayerBar.BtnQueue.Click += BtnNowPlaying_Click;
             PlayerBar.BtnMute.Click += BtnMute_Click;
@@ -159,7 +158,6 @@ namespace Spotwifi
 
             // Đang phát / hàng đợi
             nowPlayingPage.QueueSongActivated += s => PlayFrom(s, playbackList, playbackContext);
-            nowPlayingPage.LikeClicked += ToggleFavorite;
 
             // Tài khoản
             accountPage.LogoutRequested += Logout;
@@ -173,7 +171,6 @@ namespace Spotwifi
                 PlayFrom(s, src ?? allSongMaster, contextName());
             };
             list.AddToPlaylistRequested += AddSongToPlaylistFlow;
-            list.FavoriteToggled += ToggleFavorite;
             list.RemoveRequested += RemoveSong;
         }
 
@@ -287,17 +284,6 @@ namespace Spotwifi
         // =====================================================================
         #region Library data
 
-        private Playlist BuildLiked()
-        {
-            var p = new Playlist
-            {
-                Name = "Bài hát đã thích",
-                Kind = MediaKind.Liked,
-                Owner = UserProfile.Current.DisplayName
-            };
-            foreach (var s in allSongMaster.Where(x => x.IsFavorite)) p.Songs.Add(s);
-            return p;
-        }
 
         private List<Playlist> BuildGroups(MediaKind kind)
         {
@@ -376,7 +362,6 @@ namespace Spotwifi
 
             if (filter == null || filter == MediaKind.Playlist)
             {
-                items.Add(ToItem(BuildLiked()));
                 items.AddRange(userPlaylists.OrderByDescending(p => p.CreatedAt).Select(ToItem));
             }
             if (filter == null || filter == MediaKind.Album)
@@ -423,7 +408,6 @@ namespace Spotwifi
             Playlist? fresh = cur.Kind switch
             {
                 MediaKind.Playlist => userPlaylists.Contains(cur) ? cur : null,
-                MediaKind.Liked => BuildLiked(),
                 MediaKind.Album => BuildGroups(MediaKind.Album).FirstOrDefault(p => p.Name == cur.Name),
                 _ => BuildGroups(MediaKind.Artist).FirstOrDefault(p => p.Name == cur.Name)
             };
@@ -534,30 +518,8 @@ namespace Spotwifi
             RefreshAll();
         }
 
-        private void ToggleFavorite(Song song)
-        {
-            song.IsFavorite = !song.IsFavorite;
-            UpdateLikeUi();
-            nowPlayingPage.RefreshLike();
-            RefreshAll();
-        }
 
-        private void BtnLike_Click(object sender, RoutedEventArgs e)
-        {
-            if (currentSong != null) ToggleFavorite(currentSong);
-        }
 
-        private void UpdateLikeUi()
-        {
-            if (currentSong == null)
-            {
-                PlayerBar.BtnLike.Visibility = Visibility.Collapsed;
-                return;
-            }
-            PlayerBar.BtnLike.Visibility = Visibility.Visible;
-            PlayerBar.BtnLike.Content = currentSong.IsFavorite ? "\uEB52" : "\uEB51";
-            PlayerBar.BtnLike.Foreground = currentSong.IsFavorite ? GreenBrush : GrayBrush;
-        }
 
         private void RemoveSong(Song song)
         {
@@ -566,11 +528,6 @@ namespace Spotwifi
             if (ctx != null && ctx.Kind == MediaKind.Playlist)
             {
                 ctx.Songs.Remove(song);
-            }
-            else if (ctx != null && ctx.Kind == MediaKind.Liked)
-            {
-                song.IsFavorite = false;
-                UpdateLikeUi();
             }
             else
             {
@@ -756,37 +713,6 @@ namespace Spotwifi
 
         private void PlaySong(Song song)
         {
-            if (!File.Exists(song.FilePath))
-            {
-                MessageBox.Show("Không tìm thấy file nhạc tại đường dẫn này!", "Lỗi",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            if (currentSong != null) currentSong.IsPlaying = false;
-            currentSong = song;
-            song.IsPlaying = true;
-
-            mediaPlayer.Open(new Uri(song.FilePath));
-            mediaPlayer.Play();
-            isPlaying = true;
-            PlayerBar.BtnPlayPause.Content = "\uE769"; // Pause
-
-            // Thanh player dưới
-            PlayerBar.TxtCurrentTitle.Text = song.Title;
-            PlayerBar.TxtCurrentArtist.Text = song.Artist;
-            PlayerBar.TxtTotalTime.Text = song.DurationDisplay;
-            PlayerBar.TxtCurrentTime.Text = "0:00";
-            PlayerBar.PlayerCoverBrush.ImageSource = song.CoverImage ?? (ImageSource)FindResource("DefaultVinylCover");
-
-            PlayerBar.SliderProgress.Minimum = 0;
-            PlayerBar.SliderProgress.Maximum = Math.Max(1, song.Duration.TotalSeconds);
-            PlayerBar.SliderProgress.Value = 0;
-
-            progressTimer.Start();
-
-            UpdateLikeUi();
-            UpdateNowPlayingPage();
         }
 
         private List<Song> ActiveQueue() => isShuffle && shuffledSongs.Count > 0 ? shuffledSongs : playbackList;

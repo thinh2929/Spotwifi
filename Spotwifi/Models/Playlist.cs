@@ -62,8 +62,8 @@ namespace Spotwifi.Models
     {
         public static UserProfile Current { get; } = new UserProfile();
 
-        public string DisplayName { get; set; } = "Linh Nguyễn";
-        public string Email { get; set; } = "linh.nguyen@example.com";
+        public string DisplayName { get; set; } = "Spowifi";
+        public string Email { get; set; } = "spowifi@example.com";
         public string Initial => string.IsNullOrWhiteSpace(DisplayName) ? "?" : DisplayName.Trim().Substring(0, 1).ToUpper();
         public string FirstName
         {

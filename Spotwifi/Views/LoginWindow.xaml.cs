@@ -14,8 +14,7 @@ namespace Spotwifi.Views
 
         public LoginWindow()
         {
-            InitializeComponent();
-            Loaded += (_, _) => TxtUser.Focus();
+            
         }
 
         private void TxtUser_TextChanged(object sender, TextChangedEventArgs e)
@@ -35,47 +34,12 @@ namespace Spotwifi.Views
 
         private void BtnEye_Click(object sender, RoutedEventArgs e)
         {
-            passwordVisible = !passwordVisible;
-            if (passwordVisible)
-            {
-                PwdText.Text = PwdBox.Password;
-                PwdText.Visibility = Visibility.Visible;
-                PwdBox.Visibility = Visibility.Collapsed;
-                PwdText.Focus();
-                PwdText.CaretIndex = PwdText.Text.Length;
-                BtnEye.Content = "\uED1A"; // biểu tượng "ẩn"
-            }
-            else
-            {
-                PwdBox.Password = PwdText.Text;
-                PwdBox.Visibility = Visibility.Visible;
-                PwdText.Visibility = Visibility.Collapsed;
-                PwdBox.Focus();
-                BtnEye.Content = "\uE7B3";
-            }
+           
         }
 
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
-            string user = TxtUser.Text.Trim();
-
-            if (user.Length == 0 || Password.Length == 0)
-            {
-                TxtError.Text = "Vui lòng nhập email/tên người dùng và mật khẩu.";
-                TxtError.Visibility = Visibility.Visible;
-                return;
-            }
-
-            // Tên hiển thị lấy từ phần trước dấu @ (nếu nhập email)
-            int at = user.IndexOf('@');
-            UserProfile.Current.DisplayName = at > 0 ? user.Substring(0, at) : user;
-            if (at > 0) UserProfile.Current.Email = user;
-            else UserProfile.Current.Email = user + "@example.com";
-
-            var main = new MainWindow();
-            Application.Current.MainWindow = main;
-            main.Show();
-            Close();
+           
         }
 
         private void BtnSocial_Click(object sender, RoutedEventArgs e) => Soon();

@@ -55,7 +55,9 @@
                             Click="BtnMore_Click"/>
                 </StackPanel>
 
-                <uc:UcSongList x:Name="SongList" ShowImportBar="True"/>
+                <!-- Bảng bài hát -->
+                <uc:UcSongList x:Name="SongList" Margin="8,0"/>
+
                 <Border Height="24"/>
             </StackPanel>
         </ScrollViewer>

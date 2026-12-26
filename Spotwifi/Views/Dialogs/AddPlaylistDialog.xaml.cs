@@ -11,15 +11,16 @@ namespace Spotwifi.Views.Dialogs
         public AddPlaylistDialog()
         {
             InitializeComponent();
-            Loaded += (_, _) => TxtName.Focus();
+
         }
 
         private void BtnCreate_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TxtName.Text))
+            if (PlaylistName.Length == 0)
             {
                 TxtError.Text = "Vui lòng nhập tên danh sách phát.";
                 TxtError.Visibility = Visibility.Visible;
+                TxtName.Focus();
                 return;
             }
             DialogResult = true;
@@ -29,7 +30,6 @@ namespace Spotwifi.Views.Dialogs
 
         private void Title_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (e.ButtonState == MouseButtonState.Pressed) DragMove();
         }
     }
 }

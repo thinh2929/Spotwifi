@@ -50,23 +50,10 @@ namespace Spotwifi.Views.Pages
 
         public void ShowResults(string query, IEnumerable<Song> songs)
         {
-            PanelBrowse.Visibility = Visibility.Collapsed;
-            PanelResults.Visibility = Visibility.Visible;
-            TxtResultTitle.Text = $"Kết quả cho “{query}”";
-
-            CurrentResults.Clear();
-            foreach (var s in songs) CurrentResults.Add(s);
-
-            bool none = CurrentResults.Count == 0;
-            TxtNoResult.Visibility = none ? Visibility.Visible : Visibility.Collapsed;
-            TxtNoResult.Text = $"Không tìm thấy bài hát nào khớp với “{query}”. " +
-                               "Hãy thử tìm theo tên bài hát, nghệ sĩ hoặc album.";
         }
 
         private void Category_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is FrameworkElement fe && fe.Tag is string name)
-                CategoryChosen?.Invoke(name);
         }
     }
 }
