@@ -1,0 +1,111 @@
+<UserControl x:Class="Spotwifi.Views.Pages.UcHome"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Card lớn (ảnh vuông + tên + mô tả) -->
+        <DataTemplate x:Key="CardTemplate">
+            <Button Style="{StaticResource MediaCardButton}" Tag="{Binding}" Click="Card_Click"
+                    Margin="0,0,12,0">
+                <StackPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource MediaCover}"
+                                      Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}"/>
+                    <TextBlock Text="{Binding Title}" Foreground="{DynamicResource BrushTextPrimary}" FontSize="16" FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis" Margin="0,14,0,4"/>
+                    <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource BrushTextSecondary}" FontSize="14"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+
+        <!-- Ô nhỏ phía trên -->
+        <DataTemplate x:Key="TileTemplate">
+            <Button Style="{StaticResource TileButton}" Tag="{Binding}" Click="Card_Click"
+                    Margin="0,0,12,12" Height="64">
+                <StackPanel Orientation="Horizontal">
+                    <ContentPresenter Width="64" Height="64" Content="{Binding}"
+                                      ContentTemplate="{StaticResource MediaCover}"/>
+                    <TextBlock Text="{Binding Title}" Foreground="{DynamicResource BrushTextPrimary}" FontSize="16" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="16,0,12,0" TextTrimming="CharacterEllipsis"
+                               MaxWidth="170"/>
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Border CornerRadius="8">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#44285F" Offset="0"/>
+                <GradientStop Color="{DynamicResource ColorBackground}" Offset="0.55"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,12,24">
+
+                <!-- Chip lọc -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <ToggleButton x:Name="ChipAll" Content="Tất cả" Style="{StaticResource ChipToggle}"
+                                  IsChecked="True" Click="Chip_Click"/>
+                    <ToggleButton x:Name="ChipMusic" Content="Nhạc" Style="{StaticResource ChipToggle}"
+                                  Click="Chip_Click"/>
+                    <ToggleButton x:Name="ChipPodcast" Content="Podcast" Style="{StaticResource ChipToggle}"
+                                  Click="Chip_Click"/>
+                </StackPanel>
+
+                <!-- Trạng thái trống -->
+                <Border x:Name="PanelEmpty" Padding="0,60" Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="48"
+                                   Foreground="{DynamicResource BrushTextSecondary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Thư viện của bạn đang trống" Foreground="{DynamicResource BrushTextPrimary}" FontSize="24"
+                                   FontWeight="Bold" Margin="0,16,0,6" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Nhập thư mục chứa file MP3 để bắt đầu nghe nhạc."
+                                   Foreground="{DynamicResource BrushTextSecondary}" FontSize="14" HorizontalAlignment="Center"/>
+                        <Button Content="Nhập thư mục nhạc" Style="{StaticResource WhitePillButton}"
+                                Margin="0,20,0,0" HorizontalAlignment="Center" Click="BtnImport_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="PanelContent">
+                    <ItemsControl x:Name="QuickItems" ItemTemplate="{StaticResource TileTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                    <!-- Mục 1 -->
+                    <Grid Margin="0,20,12,12">
+                        <TextBlock x:Name="TxtSection1" Text="Dành riêng cho bạn" Foreground="{DynamicResource BrushTextPrimary}"
+                                   FontSize="28" FontWeight="Bold"/>
+                        <Button Content="Hiện tất cả" Style="{StaticResource TextLinkButton}"
+                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="BtnShowAll_Click"/>
+                    </Grid>
+                    <ItemsControl x:Name="Section1Items" ItemTemplate="{StaticResource CardTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="5"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                    <!-- Mục 2 -->
+                    <Grid x:Name="Section2Header" Margin="0,24,12,12">
+                        <TextBlock Text="Khám phá thêm" Foreground="{DynamicResource BrushTextPrimary}" FontSize="28" FontWeight="Bold"/>
+                        <Button Content="Hiện tất cả" Style="{StaticResource TextLinkButton}"
+                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="BtnShowAll_Click"/>
+                    </Grid>
+                    <ItemsControl x:Name="Section2Items" ItemTemplate="{StaticResource CardTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="5"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>
